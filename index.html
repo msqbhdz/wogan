@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沃柑优选 · 线上销售平台 APP 交互原型</title>
+<style>
+  :root{
+    --cream:#FBF6EC;
+    --paper:#F5EDDD;
+    --paper-deep:#EFE4CE;
+    --orange:#E8802A;
+    --orange-deep:#D96A15;
+    --orange-soft:#F7C08A;
+    --orange-pale:#FCE8CF;
+    --leaf:#7BA05B;
+    --leaf-deep:#5E8144;
+    --leaf-pale:#E4EDD6;
+    --brown:#4A3728;
+    --brown-soft:#7A624E;
+    --brown-line:#CBB99E;
+    --white:#FFFFFF;
+    --card:#FFFDF8;
+    --red:#D9534F;
+    --shadow-soft:0 6px 18px rgba(74,55,40,.10);
+    --shadow-phone:0 24px 48px -12px rgba(74,55,40,.35), 0 8px 16px -8px rgba(74,55,40,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(247,192,138,.35), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(123,160,91,.18), transparent 55%),
+      var(--paper);
+    color:var(--brown);
+    -webkit-font-smoothing:antialiased;
+  }
+  .board{max-width:1440px;margin:0 auto;padding:44px 56px 52px;}
+
+  /* ---------- 顶栏 ---------- */
+  .board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:14px;}
+  .brand-badge{display:flex;align-items:center;gap:12px;}
+  .brand-logo{
+    width:52px;height:52px;border-radius:16px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 16px -6px rgba(217,106,21,.5);
+  }
+  .brand-logo svg{display:block;}
+  .brand-name{font-size:34px;font-weight:800;letter-spacing:2px;}
+  .brand-name .accent{color:var(--orange-deep);}
+  .brand-sub{margin-top:4px;font-size:14px;color:var(--brown-soft);letter-spacing:5px;}
+  .head-tags{display:flex;gap:10px;align-items:center;}
+  .tag-chip{
+    padding:8px 16px;border-radius:999px;background:var(--cream);
+    border:1px solid var(--brown-line);font-size:14px;color:var(--brown-soft);letter-spacing:1px;
+  }
+  .tag-chip.hot{
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    color:#fff;border:none;font-weight:600;
+    animation:pulse-chip 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-chip{
+    0%,100%{box-shadow:0 4px 12px -4px rgba(217,106,21,.5);}
+    50%{box-shadow:0 4px 20px -2px rgba(217,106,21,.8);}
+  }
+  .hint-bar{
+    display:flex;align-items:center;gap:8px;margin-bottom:30px;
+    font-size:12.5px;color:var(--brown-soft);letter-spacing:1px;
+  }
+  .hint-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);display:inline-block;}
+
+  /* ---------- 展示网格 ---------- */
+  .phone-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;align-items:start;
+  }
+  .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .phone-label{font-size:16px;font-weight:700;letter-spacing:2px;color:var(--brown-soft);display:flex;align-items:center;gap:8px;}
+  .phone-label::before,.phone-label::after{content:"";width:20px;height:1px;background:var(--brown-line);}
+  .phone-cap{font-size:12px;color:#A8987E;letter-spacing:1px;}
+  .phone{
+    width:336px;border-radius:48px;background:#2E241B;padding:11px;
+    box-shadow:var(--shadow-phone);position:relative;
+  }
+  .phone::before{content:"";position:absolute;right:-2px;top:150px;width:3px;height:60px;background:#3A2E23;border-radius:2px;}
+  .phone::after{content:"";position:absolute;left:-2px;top:128px;width:3px;height:40px;background:#3A2E23;border-radius:2px;}
+  .screen{
+    border-radius:38px;overflow:hidden;background:var(--cream);
+    height:712px;display:flex;flex-direction:column;position:relative;
+    scrollbar-width:none;
+  }
+  .screen ::-webkit-scrollbar{display:none;}
+  .screen > *{scrollbar-width:none;}
+  .screen > *::-webkit-scrollbar{display:none;}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:126px;height:26px;background:#2E241B;border-radius:0 0 15px 15px;z-index:30;}
+  .statusbar{
+    flex:none;height:40px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;font-weight:700;color:var(--brown);background:transparent;
+  }
+  .statusbar .icons{display:flex;gap:5px;align-items:center;}
+  .statusbar .icons svg{display:block;}
+  .tabbar{
+    flex:none;height:72px;background:var(--card);border-top:1px solid var(--paper-deep);
+    display:flex;align-items:center;justify-content:space-around;padding:0 10px 7px;position:relative;z-index:20;
+  }
+  .tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--brown-soft);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;transition:color .15s;}
+  .tab.active{color:var(--orange-deep);font-weight:700;}
+  .tab svg{display:block;}
+  .tab .tab-badge{
+    position:absolute;top:-6px;right:6px;min-width:15px;height:15px;border-radius:999px;
+    background:var(--red);color:#fff;font-size:10px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;padding:0 4px;
+    animation:badge-in .3s cubic-bezier(.5,1.8,.6,1);
+  }
+  @keyframes badge-in{from{transform:scale(0);}to{transform:scale(1);}}
+  .content{
+    flex:1;min-height:0;overflow-y:auto;padding:8px 18px 14px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .content>*{flex-shrink:0;}
+  .scroll-zone{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:2px;scrollbar-width:none;}
+  .scroll-zone::-webkit-scrollbar{display:none;}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);}
+  .pressable{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .12s, box-shadow .12s, opacity .12s;}
+  .pressable:active{transform:scale(.955);}
+
+  /* ---------- 通用组件 ---------- */
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    color:#fff;font-weight:700;border-radius:999px;padding:11px 20px;font-size:15px;letter-spacing:1px;
+    box-shadow:0 6px 14px -4px rgba(217,106,21,.55);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;
+    transition:transform .12s,filter .12s;
+  }
+  .btn-primary:active{transform:scale(.96);filter:brightness(1.08);}
+  .btn-ghost{border:1.5px solid var(--orange);color:var(--orange-deep);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;}
+  .btn-ghost:active{transform:scale(.96);}
+  .price{color:var(--orange-deep);font-weight:800;}
+  .price .unit{font-size:12px;}
+  .sec-title{font-size:17px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;}
+  .sec-title .more{font-size:12px;color:var(--brown-soft);font-weight:400;cursor:pointer;}
+
+  /* ---------- 屏幕动画 ---------- */
+  .screen-body{flex:1;min-height:0;display:flex;flex-direction:column;animation:screen-in .32s ease;}
+  @keyframes screen-in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .screen-body.swap{animation:screen-out .16s ease;}
+  @keyframes screen-out{to{opacity:0;transform:translateY(-10px);}}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(14px);
+    background:rgba(46,36,27,.92);color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;
+    padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:60;
+    transition:opacity .25s, transform .25s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast .tick{color:#9DC07B;margin-right:6px;}
+
+  /* ---------- 首页 ---------- */
+  .home-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0;}
+  .home-head .hello{font-size:19px;font-weight:800;letter-spacing:1px;}
+  .home-head .hello small{display:block;font-size:11.5px;font-weight:400;color:var(--brown-soft);margin-top:2px;letter-spacing:0;}
+  .loc-chip{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--brown-soft);background:var(--card);border-radius:999px;padding:6px 12px;box-shadow:var(--shadow-soft);cursor:pointer;}
+  .search{
+    background:var(--card);border-radius:999px;display:flex;align-items:center;gap:6px;
+    padding:9px 15px;color:#B8A88F;font-size:12.5px;box-shadow:var(--shadow-soft);
+  }
+  .search input{
+    flex:1;border:none;outline:none;background:transparent;font:inherit;color:var(--brown);
+    font-size:12.5px;min-width:0;
+  }
+  .search input::placeholder{color:#B8A88F;}
+  .hero{
+    position:relative;border-radius:18px;overflow:hidden;
+    background:linear-gradient(120deg,#F9DFB4 0%,#F6C488 45%,#EF9C4E 100%);
+    padding:16px 16px 14px;
+  }
+  .hero .kicker{font-size:11px;letter-spacing:3px;color:#9A5A1E;font-weight:700;}
+  .hero .h1{font-size:23px;font-weight:900;letter-spacing:1px;color:#5C3410;margin-top:5px;line-height:1.25;}
+  .hero .h1 span{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.08);}
+  .hero .sub{font-size:11.5px;color:#7C4A16;margin-top:5px;}
+  .hero .btn-primary{display:inline-flex;margin-top:10px;padding:8px 18px;font-size:12.5px;}
+  .hero-art{position:absolute;right:-6px;bottom:-8px;width:142px;pointer-events:none;}
+  .cate-row{display:flex;justify-content:space-between;gap:6px;}
+  .cate{
+    flex:1;background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft);
+    padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:11.5px;color:var(--brown-soft);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .12s;
+  }
+  .cate:active{transform:scale(.94);}
+  .cate .ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;}
+  .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .prod-card{
+    background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden;
+    padding-bottom:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .12s;
+  }
+  .prod-card:active{transform:scale(.96);}
+  .prod-img{height:104px;position:relative;overflow:hidden;}
+  .prod-img svg{position:absolute;inset:0;width:100%;height:100%;}
+  .prod-badge{position:absolute;top:7px;left:7px;background:var(--red);color:#fff;font-size:10px;padding:3px 8px;border-radius:999px;font-weight:700;}
+  .prod-info{padding:8px 10px 0;}
+  .prod-name{font-size:14px;font-weight:700;line-height:1.3;height:37px;overflow:hidden;text-align:left;}
+  .prod-desc{font-size:10.5px;color:var(--brown-soft);margin-top:3px;text-align:left;}
+  .prod-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+  .prod-price-row .price{font-size:16px;}
+  .sold{font-size:10px;color:var(--brown-soft);}
+  .add-btn{
+    width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;
+  }
+  .add-btn:active{transform:scale(.85) rotate(90deg);}
+  .empty-state{padding:28px 0;text-align:center;color:var(--brown-soft);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .empty-state svg{opacity:.7;}
+
+  /* ---------- 详情 ---------- */
+  .detail-top{display:flex;align-items:center;justify-content:space-between;}
+  .back-btn{
+    width:30px;height:30px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .back-btn:active{transform:scale(.9);}
+  .dot-row{display:flex;gap:4px;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--brown-line);cursor:pointer;}
+  .dot.on{background:var(--orange);}
+  .detail-gallery{position:relative;border-radius:18px;height:166px;overflow:hidden;background:linear-gradient(160deg,#FBE9CB 0%,#F7D09C 60%,#F2B96E 100%);}
+  .detail-gallery .art-wrap{position:absolute;inset:0;transition:transform .35s ease;}
+  .gallery-pager{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;z-index:5;}
+  .gallery-pager .p{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.5);cursor:pointer;}
+  .gallery-pager .p.on{background:#fff;width:22px;}
+  .detail-card{padding:10px 13px;display:flex;flex-direction:column;gap:6px;}
+  .detail-price-row{display:flex;align-items:baseline;gap:10px;}
+  .detail-price-row .price{font-size:26px;transition:transform .2s;}
+  .detail-price-row .price.bump{animation:bump .35s;}
+  @keyframes bump{30%{transform:scale(1.25);}}
+  .detail-price-row .origin{font-size:12px;color:#B8A88F;text-decoration:line-through;}
+  .detail-title{font-size:19px;font-weight:800;line-height:1.35;letter-spacing:.5px;}
+  .detail-desc{font-size:11.5px;color:var(--brown-soft);line-height:1.55;}
+  .tag-line{display:flex;gap:6px;flex-wrap:wrap;}
+  .mini-tag{font-size:11px;color:var(--leaf-deep);background:var(--leaf-pale);border-radius:6px;padding:3px 9px;font-weight:600;}
+  .opt-card{padding:12px 15px;display:flex;flex-direction:column;gap:9px;}
+  .opt-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;}
+  .opt-row .k{color:var(--brown-soft);}
+  .opt-row .v{font-weight:700;}
+  .specs{display:flex;gap:7px;}
+  .spec{
+    border:1.5px solid var(--paper-deep);border-radius:10px;padding:6px 13px;font-size:12.5px;font-weight:600;
+    color:var(--brown-soft);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;
+  }
+  .spec.on{border-color:var(--orange);color:var(--orange-deep);background:var(--orange-pale);}
+  .detail-buybar{display:flex;align-items:center;gap:12px;}
+
+  /* ---------- 果园 ---------- */
+  .orchard-hero{position:relative;border-radius:18px;height:198px;overflow:hidden;background:linear-gradient(180deg,#EAF2DC 0%,#D7E6BD 55%,#C4D8A0 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .orchard-hero:active{filter:brightness(.97);}
+  .orchard-hero svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-shade{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,rgba(22,44,26,0) 0%,rgba(20,42,26,.62) 100%);pointer-events:none;}
+  .orchard-flag{position:absolute;top:12px;left:12px;background:rgba(255,253,248,.94);border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:700;color:var(--leaf-deep);box-shadow:var(--shadow-soft);z-index:3;}
+  .live-tag{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:5px;background:rgba(210,58,40,.94);color:#fff;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(170,40,20,.32);z-index:3;}
+  .live-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:live-blink 1.2s infinite;}
+  @keyframes live-blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .hero-bottom{position:absolute;left:15px;right:15px;bottom:13px;z-index:3;}
+  .hero-title{color:#fff;font-size:19px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+  .hero-cond{display:flex;align-items:center;gap:6px;margin-top:5px;color:#F1F6E4;font-size:11.5px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.5);}
+  .hero-cond .sep{width:1px;height:9px;background:rgba(255,255,255,.45);}
+  /* 糖度主卡 */
+  .sugar-card{position:relative;overflow:hidden;border-radius:18px;padding:15px 16px 13px;background:linear-gradient(135deg,#E8642C 0%,#DA561D 48%,#BE4810 100%);box-shadow:0 14px 24px -12px rgba(190,66,18,.65);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .sugar-card:active{filter:brightness(1.04);}
+  .sugar-card .glow{position:absolute;right:-24px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,220,180,.22);}
+  .sugar-card .kick{font-size:10.5px;letter-spacing:3px;color:#FBD9B8;font-weight:700;}
+  .sugar-main{display:flex;align-items:baseline;gap:5px;margin-top:3px;position:relative;}
+  .sugar-main .big{font-size:44px;font-weight:900;color:#fff;line-height:1;letter-spacing:-1.2px;text-shadow:0 2px 6px rgba(120,40,0,.28);}
+  .sugar-main .unit{font-size:17px;font-weight:800;color:#FBD9B8;}
+  .sugar-main .cap{margin-left:auto;font-size:11px;color:#FBE0C8;text-align:right;line-height:1.45;font-weight:600;}
+  .sugar-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden;position:relative;z-index:2;}
+  .sugar-bar i{position:absolute;left:0;top:0;bottom:0;width:82%;border-radius:6px;background:linear-gradient(90deg,#FFD9B0,#FFF6E8);}
+  .sugar-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#F8D3B4;font-weight:600;position:relative;z-index:2;}
+  /* 认证徽章 */
+  .badge-row{display:flex;gap:7px;}
+  .cert{flex:1;background:var(--card);border-radius:12px;box-shadow:var(--shadow-soft);padding:9px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:var(--brown-soft);font-weight:600;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;}
+  .cert:active{transform:scale(.94);}
+  .cert svg{display:block;}
+  .cert b{color:var(--leaf-deep);font-size:11px;font-weight:800;}
+  /* 时间线当前步骤 */
+  .tl-item.current .tl-body .t{color:var(--orange-deep);}
+  .tl-item.current .tl-dot{background:#fff;border-color:var(--orange-deep);box-shadow:0 0 0 4px rgba(217,106,21,.18);}
+  .tl-state{margin-left:6px;font-size:10px;padding:1px 7px;border-radius:999px;background:var(--orange-pale);color:var(--orange-deep);font-weight:700;}
+  .tl-state.done{background:var(--leaf-pale);color:var(--leaf-deep);}
+  .story-card{padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
+  .story-card .title{font-size:17px;font-weight:800;letter-spacing:1px;}
+  .story-card .text{font-size:12px;color:var(--brown-soft);line-height:1.7;}
+  .stat-row{display:flex;gap:8px;}
+  .stat{
+    flex:1;background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft);
+    padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;
+  }
+  .stat:active{transform:scale(.94);}
+  .stat .num{font-size:19px;font-weight:900;color:var(--orange-deep);}
+  .stat .num em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--brown-soft);}
+  .stat .lbl{font-size:11px;color:var(--brown-soft);}
+  .timeline{display:flex;flex-direction:column;}
+  .tl-item{display:flex;gap:10px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .tl-item:not(:last-child)::before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:1.5px;background:var(--brown-line);}
+  .tl-dot{flex:none;width:11px;height:11px;border-radius:50%;margin-top:2px;background:var(--orange-soft);border:2px solid var(--orange);z-index:1;}
+  .tl-dot.done{background:var(--orange);}
+  .tl-body{padding-bottom:10px;}
+  .tl-body .t{font-size:13.5px;font-weight:700;}
+  .tl-body .d{font-size:11px;color:var(--brown-soft);margin-top:3px;line-height:1.55;}
+
+  /* ---------- 购物车 ---------- */
+  .cart-head{display:flex;align-items:center;justify-content:space-between;}
+  .cart-head .t{font-size:19px;font-weight:800;letter-spacing:1px;}
+  .cart-head .clear{font-size:12px;color:var(--brown-soft);cursor:pointer;}
+  .cart-item{
+    background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);
+    padding:10px;display:flex;gap:10px;align-items:center;
+  }
+  .cart-item.leaving{animation:item-out .25s ease forwards;}
+  @keyframes item-out{to{opacity:0;transform:translateX(30px);height:0;padding:0;}}
+  .cart-thumb{flex:none;width:72px;height:72px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(150deg,#FBE9CB,#F2B96E);}
+  .cart-thumb svg{position:absolute;inset:0;width:100%;height:100%;}
+  .cart-item-info{flex:1;min-width:0;}
+  .cart-item-info .n{font-size:14px;font-weight:700;line-height:1.3;}
+  .cart-item-info .s{font-size:11px;color:var(--brown-soft);margin-top:4px;}
+  .cart-item-price{margin-top:7px;font-size:15px;}
+  .stepper{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;}
+  .stepper .btn{
+    width:23px;height:23px;border-radius:7px;border:1px solid var(--brown-line);display:flex;align-items:center;
+    justify-content:center;color:var(--brown-soft);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .1s;
+  }
+  .stepper .btn:active{transform:scale(.8);}
+  .coupon-row{
+    background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft);padding:11px 13px;
+    display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;
+    color:var(--orange-deep);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .coupon-row .l{display:flex;align-items:center;gap:7px;}
+  .coupon-row .arrow{color:#B8A88F;}
+  .cart-summary{background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft);padding:12px 14px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;}
+  .sum-row{display:flex;justify-content:space-between;color:var(--brown-soft);}
+  .sum-row.total{color:var(--brown);font-weight:700;font-size:13.5px;}
+  .sum-row.total .price{font-size:18px;}
+  .checkout-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:999px;padding:9px 9px 9px 18px;box-shadow:var(--shadow-soft);}
+  .checkout-bar .total .price{font-size:20px;}
+  .checkout-bar .btn-primary{padding:11px 22px;}
+
+  /* ---------- 我的 ---------- */
+  .me-head{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#F9DFB4,#EF9C4E);padding:16px 16px 18px;cursor:pointer;}
+  .me-head:active{filter:brightness(.98);}
+  .me-head .welcome{font-size:11px;color:#7C4A16;letter-spacing:2px;}
+  .me-head .name{font-size:21px;font-weight:900;color:#5C3410;margin-top:4px;letter-spacing:1px;}
+  .me-head .tags{display:flex;gap:6px;margin-top:8px;}
+  .me-avatar{position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(74,55,40,.18);}
+  .order-card{padding:12px 14px;}
+  .order-card .head{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;}
+  .order-card .head .all{font-size:11px;color:var(--brown-soft);font-weight:400;cursor:pointer;}
+  .order-ico-row{display:flex;justify-content:space-around;margin-top:12px;}
+  .order-ico{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--brown-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;}
+  .order-ico:active{transform:scale(.9);}
+  .me-list{background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden;}
+  .me-cell{
+    display:flex;align-items:center;gap:10px;padding:13px 15px;font-size:13.5px;font-weight:600;
+    border-bottom:1px solid var(--paper-deep);cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .12s;
+  }
+  .me-cell:active{background:var(--orange-pale);}
+  .me-cell:last-child{border-bottom:none;}
+  .me-cell .arrow{margin-left:auto;color:#B8A88F;}
+  .me-cell .badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:999px;padding:1px 7px;font-weight:700;}
+
+  /* ---------- 结算 ---------- */
+  .pay-row{display:flex;gap:7px;}
+  .pay-opt{
+    flex:1;border:1.5px solid var(--paper-deep);border-radius:10px;padding:7px 9px;font-size:12px;
+    font-weight:600;color:var(--brown-soft);background:#fff;display:flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;
+  }
+  .pay-opt.on{border-color:var(--leaf);color:var(--leaf-deep);background:var(--leaf-pale);}
+  .pay-opt .pay-dot{width:10px;height:10px;border-radius:50%;}
+  .pay-opt.wx .pay-dot{background:#2AAE67;}
+  .pay-opt.ali .pay-dot{background:#1677FF;}
+  .pay-opt.cod .pay-dot{background:#E8802A;}
+
+  /* ---------- 启动页 ---------- */
+  .splash{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(120% 92% at 50% 6%,#F7A55C 0%,#E8632C 44%,#CB4F16 100%);overflow:hidden;cursor:pointer;}
+  .splash .rays{position:absolute;inset:0;background:radial-gradient(78% 58% at 50% 22%,rgba(255,228,196,.55),transparent 62%);}
+  .splash .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);}
+  .splash .skip{position:absolute;top:52px;right:16px;background:rgba(255,255,255,.2);color:#fff;font-size:11px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);z-index:3;}
+  .splash .logo{width:88px;height:88px;border-radius:26px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 30px -12px rgba(120,40,0,.55);position:relative;z-index:3;border:1px solid rgba(255,255,255,.28);}
+  .splash h1{color:#fff;font-size:28px;font-weight:900;letter-spacing:7px;margin-top:18px;text-shadow:0 3px 12px rgba(120,40,0,.36);position:relative;z-index:3;}
+  .splash .slogan{color:#FDE7D3;font-size:11.5px;letter-spacing:5px;margin-top:10px;position:relative;z-index:3;}
+  .splash .foot{position:absolute;bottom:30px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:10.5px;letter-spacing:2px;z-index:3;}
+  .splash .tip{position:absolute;bottom:66px;left:0;right:0;text-align:center;color:rgba(255,255,255,.9);font-size:11px;letter-spacing:1px;animation:tap-fade 2s ease-in-out infinite;z-index:3;}
+  @keyframes tap-fade{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- 引导页 ---------- */
+  .onboard{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--cream);overflow-y:auto;scrollbar-width:none;}
+  .onboard::-webkit-scrollbar{display:none;}
+  .onboard .art{position:relative;flex:none;height:328px;overflow:hidden;touch-action:pan-y;}
+  .onboard .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);}
+  .onboard .copy{padding:22px 24px 28px;background:linear-gradient(180deg,rgba(251,246,236,0) 0%,var(--cream) 22%);}
+  .onboard .copy h2{font-size:25px;font-weight:900;line-height:1.34;letter-spacing:1px;min-height:67px;}
+  .onboard .copy h2 em{font-style:normal;color:var(--orange-deep);}
+  .onboard .copy p{font-size:12px;color:var(--brown-soft);margin-top:10px;line-height:1.75;min-height:62px;}
+  .onboard .dots{display:flex;gap:7px;margin:16px 0 0;}
+  .onboard .dots i{width:16px;height:4px;border-radius:2px;background:var(--brown-line);cursor:pointer;transition:all .25s;}
+  .onboard .dots i.on{width:28px;background:var(--orange);}
+
+  /* ---------- 登录页 ---------- */
+  .login{flex:1;display:flex;flex-direction:column;background:var(--cream);padding:0 24px 18px;}
+  .login .head-art{height:166px;position:relative;margin:0 -24px;}
+  .login .head-art svg{position:absolute;inset:0;width:100%;height:100%;}
+  .login .brandline{display:flex;align-items:center;gap:11px;margin-top:-20px;position:relative;z-index:2;}
+  .login .brandline .mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#E8642C,#C24A12);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -8px rgba(190,66,18,.7);}
+  .login h2{font-size:22px;font-weight:900;letter-spacing:1px;}
+  .login .sub{font-size:11.5px;color:var(--brown-soft);margin-top:3px;letter-spacing:1px;}
+  .login .label{font-size:11px;color:var(--brown-soft);letter-spacing:2px;margin:22px 0 8px;}
+  .login .field{background:var(--card);border-radius:13px;box-shadow:var(--shadow-soft);padding:13px 14px;font-size:13px;color:#B8A88F;display:flex;align-items:center;gap:9px;}
+  .login .field b{color:var(--brown);font-weight:700;font-size:13.5px;}
+  .login .agree{display:flex;gap:6px;font-size:10.5px;color:var(--brown-soft);margin-top:13px;align-items:flex-start;line-height:1.65;}
+  .login .agree .cb{width:12px;height:12px;border-radius:4px;border:1.4px solid var(--orange);flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;color:var(--orange-deep);font-size:9px;font-weight:900;}
+  .login .agree b{color:var(--orange-deep);font-weight:600;}
+  .login .wx{background:linear-gradient(135deg,#3EC47F,#23A25D);box-shadow:0 10px 18px -8px rgba(30,150,80,.7);}
+  .login .other{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:10.5px;color:#B8A88F;}
+  .login .other::before,.login .other::after{content:"";flex:1;height:1px;background:var(--paper-deep);}
+
+  /* ---------- 分类页 ---------- */
+  .cat-tabs{display:flex;gap:7px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none;}
+  .cat-tabs::-webkit-scrollbar{display:none;}
+  .cat-tab{flex:none;padding:7px 14px;border-radius:999px;background:var(--card);font-size:11.5px;font-weight:600;color:var(--brown-soft);box-shadow:var(--shadow-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .cat-tab.on{background:linear-gradient(135deg,#E8642C,#D24E17);color:#fff;box-shadow:0 8px 14px -8px rgba(190,66,18,.7);}
+  .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .cat-card{background:var(--card);border-radius:15px;box-shadow:var(--shadow-soft);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;}
+  .cat-card:active{transform:scale(.965);}
+  .cat-card .pic{height:92px;position:relative;overflow:hidden;}
+  .cat-card .pic svg{position:absolute;inset:0;width:100%;height:100%;}
+  .cat-card .txt{padding:8px 10px 10px;}
+  .cat-card .nm{font-size:12.5px;font-weight:700;line-height:1.3;height:33px;overflow:hidden;}
+  .cat-card .pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+  .cat-card .pr .price{font-size:15px;}
+  .cat-card .pr .go{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E8642C,#D24E17);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+  /* ---------- 订单成功弹窗 ---------- */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(46,36,27,.45);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;z-index:100;
+    opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .modal-mask.show{opacity:1;pointer-events:auto;}
+  .modal{
+    width:340px;background:var(--card);border-radius:22px;padding:28px 24px 22px;
+    text-align:center;transform:scale(.85) translateY(16px);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+    box-shadow:0 30px 60px -20px rgba(46,36,27,.5);
+  }
+  .modal-mask.show .modal{transform:scale(1) translateY(0);}
+  .modal .ok-ring{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--leaf),var(--leaf-deep));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal .ok-ring svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .15s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .modal h3{font-size:19px;letter-spacing:1px;}
+  .modal .order-no{font-size:12px;color:var(--brown-soft);margin-top:6px;letter-spacing:1px;}
+  .modal .pay-info{font-size:13px;color:var(--brown);margin-top:14px;background:var(--cream);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:5px;}
+  .modal .btns{display:flex;gap:10px;margin-top:18px;}
+  .modal .btns .btn-primary{flex:1.4;}
+  .modal .btns .btn-ghost{flex:1;padding:10px 0;}
+
+  /* ---------- 页脚 ---------- */
+  .board-foot{margin-top:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--brown-line);padding-top:20px;font-size:13px;color:var(--brown-soft);letter-spacing:2px;}
+  .board-foot .palette{display:flex;gap:8px;align-items:center;}
+  .sw{width:22px;height:22px;border-radius:8px;border:1px solid rgba(0,0,0,.06);}
+  .sw.c1{background:var(--orange);}
+  .sw.c2{background:var(--orange-soft);}
+  .sw.c3{background:var(--leaf);}
+  .sw.c4{background:var(--cream);}
+  .sw.c5{background:var(--brown);}
+
+  @media (max-width:1180px){.phone-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:820px){.phone-grid{grid-template-columns:1fr;}}
+
+  /* ---------- 截图模式（单屏导出） ---------- */
+  body.shot-mode{background:#FFFFFF;padding:0;display:block;overflow:hidden;}
+  body.shot-mode .board{max-width:none;width:358px;padding:0;background:#FFFFFF;box-shadow:none;border-radius:0;margin:0;}
+  body.shot-mode .phone-grid{display:block;}
+  body.shot-mode .phone-wrap{display:none;}
+  body.shot-mode .phone-wrap.shot{display:block;}
+  body.shot-mode .phone-label,
+  body.shot-mode .phone-cap{display:none;}
+  body.shot-mode .phone{margin:0;}
+  body.shot-mode *, body.shot-mode *::before, body.shot-mode *::after{animation:none!important;}
+  body.shot-mode .screen-body{opacity:1!important;transform:none!important;}
+
+  /* ---------- 展示模式（整版总览） ---------- */
+  body.board-mode{padding:24px 0 0;background:var(--paper);}
+  body.board-mode .phone-grid{gap:34px 30px;}
+  body.board-mode *, body.board-mode *::before, body.board-mode *::after{animation:none!important;}
+  body.board-mode .screen-body{opacity:1!important;transform:none!important;}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="board-head">
+    <div class="brand-badge">
+      <div class="brand-logo">
+        <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+          <ellipse cx="22" cy="28" rx="15.5" ry="12" fill="#fff"/>
+          <ellipse cx="15" cy="22.5" rx="6" ry="3.8" fill="#FBE3C4" opacity=".9"/>
+          <path d="M22 16.5c.7-3 2.5-4.8 5-5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M26.6 10.4c3.4-3.8 9-4.4 11.2-1.8-2.6 3.8-8.2 4.4-11.2 1.8Z" fill="#fff"/>
+          <path d="M26.6 10.4c-2.8-3.4-8-4-10.2-1.8 2.2 3.4 8 4 10.2 1.8Z" fill="#FBE3C4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">沃柑<span class="accent">优选</span></div>
+        <div class="brand-sub">WOGAN FRESH · 线上销售平台</div>
+      </div>
+    </div>
+    <div class="head-tags">
+      <span class="tag-chip">交互原型</span>
+      <span class="tag-chip">暖橙国风</span>
+      <span class="tag-chip hot">点击手机屏幕可体验</span>
+    </div>
+  </header>
+
+  <div class="hint-bar">
+    <span class="dot"></span> 十屏数据互通：启动 → 引导 → 登录 → 逛店 → 加购 → 结算全流程可点；在任意一部「加购 / 改数量 / 领券」，购物车与结算页实时同步。
+  </div>
+
+  <div class="phone-grid" id="phoneGrid"></div>
+
+  <footer class="board-foot">
+    <div>沃柑优选 · 线上销售平台 APP 交互原型</div>
+    <div class="palette">
+      主色
+      <span class="sw c1"></span><span class="sw c2"></span><span class="sw c3"></span><span class="sw c4"></span><span class="sw c5"></span>
+      暖橙 × 叶绿 × 奶油底
+    </div>
+  </footer>
+</div>
+
+<!-- 订单成功弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <div class="ok-ring">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="m5.5 12.5 4.2 4.2L18.5 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>下单成功！</h3>
+    <div class="order-no" id="orderNo">订单号 WOGAN20251211</div>
+    <div class="pay-info">
+      <span id="payAmount">实付 ¥0.00</span>
+      <span style="color:var(--brown-soft);font-size:12px">果园将在 48 小时内现摘发货 🍊</span>
+    </div>
+    <div class="btns">
+      <button class="btn-ghost" id="btnViewOrder">查看订单</button>
+      <button class="btn-primary" id="btnGoShop">继续逛逛</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const PRODUCTS = {
+  wogan5:{
+    id:'wogan5', name:'武鸣沃柑 5斤装', desc:'糖度16°+ · 现摘现发',
+    price:39.9, sold:'已售 2.6万件', defaultSpec:1,
+    specs:[
+      {label:'2斤尝鲜', price:16.8},
+      {label:'5斤家庭装', price:39.9},
+      {label:'9斤礼盒', price:89.0}
+    ],
+    badge:'爆款', badgeColor:'var(--red)',
+    thumb:`<svg viewBox="0 0 120 86" preserveAspectRatio="xMidYMid slice">
+      <rect width="120" height="86" fill="#FBEEDC"/>
+      <ellipse cx="60" cy="76" rx="34" ry="5" fill="#DDBE93" opacity=".45"/>
+      <ellipse cx="60" cy="51" rx="36" ry="27" fill="#C04C12"/>
+      <ellipse cx="60" cy="47" rx="36" ry="27" fill="#DE5B1F"/>
+      <ellipse cx="45" cy="35" rx="15" ry="9.5" fill="#F08B4A" opacity=".8"/>
+      <ellipse cx="40" cy="31" rx="6" ry="3.6" fill="#FBC49A" opacity=".85"/>
+      <ellipse cx="79" cy="60" rx="8" ry="4.5" fill="#AC3E0C" opacity=".3"/>
+      <circle cx="50" cy="51" r="1.1" fill="#B8430F" opacity=".42"/>
+      <circle cx="64" cy="43" r="1" fill="#B8430F" opacity=".38"/>
+      <circle cx="58" cy="59" r=".9" fill="#B8430F" opacity=".38"/>
+      <circle cx="72" cy="51" r="1" fill="#B8430F" opacity=".35"/>
+      <circle cx="42" cy="55" r=".8" fill="#B8430F" opacity=".3"/>
+      <ellipse cx="60" cy="71" rx="5.5" ry="2.4" fill="#9C370A" opacity=".45"/>
+      <path d="M60 22c1-4.5 3.6-7 7.2-8" stroke="#8A5A2E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M67.5 14.5c4.6-5 12.2-6 15.2-2.4-3.6 5-11.2 6-15.2 2.4Z" fill="#7BA05B"/>
+      <path d="M67.5 14.5c-3.6-4.6-10.2-5.6-13.2-2.4 3 4.6 10.2 5.6 13.2 2.4Z" fill="#5E8144"/>
+    </svg>`,
+    hero:`<svg viewBox="0 0 220 190">
+      <circle cx="152" cy="146" r="64" fill="#FFF6E8" opacity=".55"/>
+      <g>
+        <ellipse cx="118" cy="132" rx="58" ry="44" fill="#C04C12" opacity=".35"/>
+        <ellipse cx="116" cy="118" rx="56" ry="43" fill="#DE5B1F"/>
+        <ellipse cx="92" cy="98" rx="24" ry="17" fill="#F1904F" opacity=".75"/>
+        <ellipse cx="83" cy="90" rx="10" ry="6.5" fill="#FBC49A" opacity=".85"/>
+        <ellipse cx="146" cy="140" rx="16" ry="9" fill="#A93D0B" opacity=".28"/>
+        <circle cx="100" cy="120" r="1.7" fill="#B8430F" opacity=".4"/>
+        <circle cx="128" cy="104" r="1.6" fill="#B8430F" opacity=".38"/>
+        <circle cx="116" cy="134" r="1.5" fill="#B8430F" opacity=".36"/>
+        <circle cx="142" cy="116" r="1.5" fill="#B8430F" opacity=".34"/>
+        <circle cx="86" cy="128" r="1.4" fill="#B8430F" opacity=".32"/>
+        <ellipse cx="116" cy="158" rx="10" ry="4.2" fill="#96340A" opacity=".4"/>
+        <path d="M116 76c1.6-7 5.6-11 11.4-12.6" stroke="#8A5A2E" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+        <path d="M128 64c7-8 19-9.6 24-4.2-5.6 8-17.6 9.6-24 4.2Z" fill="#7BA05B"/>
+        <path d="M128 64c-5.6-7.4-16-9-21-4.2 4.8 7.4 16 9 21 4.2Z" fill="#5E8144"/>
+      </g>
+      <g transform="translate(178 152)">
+        <circle r="30" fill="#E8642C"/>
+        <circle r="26.5" fill="#F8D2A8"/>
+        <circle r="23.5" fill="#F59B58"/>
+        <g stroke="#E0722C" stroke-width="1.6" stroke-linecap="round">
+          <path d="M0 -21.5V-3"/><path d="M0 -21.5V-3" transform="rotate(45)"/>
+          <path d="M0 -21.5V-3" transform="rotate(90)"/><path d="M0 -21.5V-3" transform="rotate(135)"/>
+          <path d="M0 -21.5V-3" transform="rotate(180)"/><path d="M0 -21.5V-3" transform="rotate(225)"/>
+          <path d="M0 -21.5V-3" transform="rotate(270)"/><path d="M0 -21.5V-3" transform="rotate(315)"/>
+        </g>
+        <circle r="3.4" fill="#FBE3C8"/>
+      </g>
+      <path d="M40 46c5-9 14-11 18-5-4.5 7-13.5 8-18 5Z" fill="#D9E7C2"/>
+      <path d="M196 34c4-7 11-8.5 14-4-3.6 6-10.6 7-14 4Z" fill="#EAF2DC"/>
+    </svg>`
+  },
+  gift9:{
+    id:'gift9', name:'蜂蜜沃柑 9斤礼盒', desc:'双层果盒 · 送礼体面',
+    price:89.0, sold:'已售 8600件', defaultSpec:0,
+    specs:[{label:'9斤礼盒装', price:89.0}],
+    badge:'新品', badgeColor:'var(--leaf-deep)',
+    thumb:`<svg viewBox="0 0 120 86" preserveAspectRatio="xMidYMid slice">
+      <rect width="120" height="86" fill="#FDEEDA"/>
+      <rect x="8" y="63" width="104" height="23" rx="5" fill="#D9A75C"/>
+      <rect x="8" y="63" width="104" height="8" fill="#C68B52" opacity=".55"/>
+      <path d="M60 63h3v23h-3z" fill="#C68B52" opacity=".55"/>
+      <g>
+        <ellipse cx="54" cy="56" rx="30" ry="22" fill="#C04C12" opacity=".4"/>
+        <ellipse cx="52" cy="46" rx="30" ry="22" fill="#DE5B1F"/>
+        <ellipse cx="40" cy="35" rx="12" ry="7.5" fill="#F08B4A" opacity=".8"/>
+        <ellipse cx="36" cy="31" rx="5" ry="3" fill="#FBC49A" opacity=".85"/>
+        <circle cx="46" cy="50" r="1.1" fill="#B8430F" opacity=".4"/>
+        <circle cx="58" cy="42" r="1" fill="#B8430F" opacity=".36"/>
+        <circle cx="64" cy="56" r=".9" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="52" cy="66" rx="5" ry="2.2" fill="#9C370A" opacity=".42"/>
+        <path d="M52 25c1-4 3.2-6.2 6.4-7" stroke="#8A5A2E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M58.5 18c4.2-4.6 11-5.4 13.6-2.2-3.2 4.6-10 5.4-13.6 2.2Z" fill="#7BA05B"/>
+      </g>
+      <g>
+        <ellipse cx="88" cy="64" rx="24" ry="18" fill="#B8430F" opacity=".38"/>
+        <ellipse cx="87" cy="57" rx="24" ry="18" fill="#E2622A"/>
+        <ellipse cx="77" cy="48" rx="9" ry="6" fill="#F39155" opacity=".8"/>
+        <circle cx="82" cy="60" r=".9" fill="#B8430F" opacity=".36"/>
+        <circle cx="94" cy="54" r=".8" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="87" cy="73" rx="4" ry="1.8" fill="#9C370A" opacity=".4"/>
+        <path d="M87 40c.8-3.2 2.6-5 5-5.6" stroke="#8A5A2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M92 34.5c3.4-3.8 9-4.4 11-1.8-2.6 3.8-8.2 4.4-11 1.8Z" fill="#5E8144"/>
+      </g>
+    </svg>`,
+    hero:`<svg viewBox="0 0 220 190">
+      <rect x="34" y="82" width="152" height="102" rx="14" fill="#E8C68E"/>
+      <rect x="34" y="82" width="152" height="26" rx="13" fill="#D9A75C"/>
+      <path d="M96 108h28v76H96z" fill="#C68B52" opacity=".35"/>
+      <path d="M34 132h152v2.4H34z" fill="#C68B52" opacity=".3"/>
+      <g>
+        <ellipse cx="112" cy="146" rx="52" ry="38" fill="#B8430F" opacity=".4"/>
+        <ellipse cx="110" cy="130" rx="52" ry="38" fill="#DE5B1F"/>
+        <ellipse cx="88" cy="112" rx="21" ry="14" fill="#F1904F" opacity=".75"/>
+        <ellipse cx="80" cy="105" rx="9" ry="5.6" fill="#FBC49A" opacity=".85"/>
+        <circle cx="96" cy="132" r="1.6" fill="#B8430F" opacity=".4"/>
+        <circle cx="124" cy="118" r="1.5" fill="#B8430F" opacity=".36"/>
+        <circle cx="138" cy="136" r="1.4" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="110" cy="166" rx="9" ry="3.8" fill="#96340A" opacity=".38"/>
+        <path d="M110 92c1.4-6.4 5-10 10.4-11.4" stroke="#8A5A2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M121 81c6.4-7.2 17.4-8.6 22-3.8-5 7.2-16 8.6-22 3.8Z" fill="#7BA05B"/>
+      </g>
+      <g>
+        <ellipse cx="176" cy="150" rx="30" ry="22" fill="#B8430F" opacity=".36"/>
+        <ellipse cx="175" cy="139" rx="30" ry="22" fill="#E2622A"/>
+        <ellipse cx="161" cy="125" rx="11" ry="7" fill="#F39155" opacity=".8"/>
+        <ellipse cx="157" cy="121" rx="4.5" ry="2.8" fill="#FBC49A" opacity=".85"/>
+        <circle cx="170" cy="150" r="1.2" fill="#B8430F" opacity=".36"/>
+        <circle cx="186" cy="142" r="1.1" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="175" cy="159" rx="5.4" ry="2.2" fill="#96340A" opacity=".4"/>
+        <path d="M175 117c1-4.6 3.6-7.2 7.4-8.2" stroke="#8A5A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M183 109c4.6-5.2 12.6-6.2 16-2.6-3.8 5.2-11.6 6.2-16 2.6Z" fill="#5E8144"/>
+      </g>
+      <path d="M190 56c4-7 11-8.5 14-4-3.6 6-10.6 7-14 4Z" fill="#D9E7C2"/>
+    </svg>`
+  },
+  juice:{
+    id:'juice', name:'沃柑鲜榨果汁 6瓶', desc:'NFC冷压 · 0添加',
+    price:59.9, sold:'已售 1.2万件', defaultSpec:0,
+    specs:[{label:'6瓶装', price:59.9}],
+    badge:'', badgeColor:'',
+    thumb:`<svg viewBox="0 0 120 86" preserveAspectRatio="xMidYMid slice">
+      <rect width="120" height="86" fill="#FDF1E0"/>
+      <g>
+        <ellipse cx="44" cy="78" rx="22" ry="4" fill="#DDBE93" opacity=".5"/>
+        <rect x="28" y="26" width="34" height="52" rx="9" fill="#F6C488"/>
+        <rect x="28" y="26" width="34" height="15" rx="8" fill="#E2A055"/>
+        <rect x="33" y="38" width="24" height="30" rx="3" fill="#FDF6EA"/>
+        <rect x="33" y="38" width="24" height="12" fill="#EE8E45"/>
+        <path d="M33 68l6-6 4.5 4.5 6-6.5 4.5 4.5v4H33v-4Z" fill="#DE5B1F" opacity=".55"/>
+        <rect x="33" y="52" width="24" height="1.6" fill="#E2A055" opacity=".6"/>
+      </g>
+      <g>
+        <ellipse cx="86" cy="70" rx="22" ry="18" fill="#B8430F" opacity=".38"/>
+        <ellipse cx="85" cy="60" rx="22" ry="17" fill="#DE5B1F"/>
+        <ellipse cx="76" cy="51" rx="9" ry="6" fill="#F1904F" opacity=".8"/>
+        <ellipse cx="73" cy="48" rx="4" ry="2.6" fill="#FBC49A" opacity=".85"/>
+        <circle cx="80" cy="63" r=".9" fill="#B8430F" opacity=".36"/>
+        <circle cx="92" cy="57" r=".8" fill="#B8430F" opacity=".32"/>
+        <ellipse cx="85" cy="76" rx="4.4" ry="1.9" fill="#96340A" opacity=".4"/>
+        <path d="M85 43c.8-3.4 2.8-5.2 5.4-5.8" stroke="#8A5A2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M90 37c3.4-3.8 9.4-4.6 11.6-1.8-2.8 3.8-8.8 4.6-11.6 1.8Z" fill="#7BA05B"/>
+      </g>
+    </svg>`,
+    hero:`<svg viewBox="0 0 220 190">
+      <circle cx="150" cy="150" r="64" fill="#FFF6E8" opacity=".5"/>
+      <g transform="translate(46 26)">
+        <ellipse cx="34" cy="160" rx="30" ry="5" fill="#DDBE93" opacity=".5"/>
+        <rect x="8" y="24" width="52" height="132" rx="14" fill="#F6C488"/>
+        <rect x="8" y="24" width="52" height="26" rx="13" fill="#E2A055"/>
+        <rect x="16" y="44" width="36" height="86" rx="4" fill="#FDF6EA"/>
+        <rect x="16" y="44" width="36" height="30" fill="#EE8E45"/>
+        <path d="M16 112l9-10 6.5 6.5 9-10.5 6.5 6.5v22H16v-14.5Z" fill="#DE5B1F" opacity=".5"/>
+        <path d="M16 96h36v2.4H16z" fill="#E2A055" opacity=".55"/>
+      </g>
+      <g>
+        <ellipse cx="158" cy="150" rx="48" ry="36" fill="#B8430F" opacity=".38"/>
+        <ellipse cx="156" cy="132" rx="48" ry="35" fill="#DE5B1F"/>
+        <ellipse cx="128" cy="110" rx="19" ry="13" fill="#F1904F" opacity=".75"/>
+        <ellipse cx="120" cy="103" rx="8" ry="5" fill="#FBC49A" opacity=".85"/>
+        <circle cx="140" cy="136" r="1.6" fill="#B8430F" opacity=".4"/>
+        <circle cx="170" cy="120" r="1.5" fill="#B8430F" opacity=".36"/>
+        <circle cx="182" cy="146" r="1.4" fill="#B8430F" opacity=".32"/>
+        <ellipse cx="156" cy="165" rx="8.4" ry="3.6" fill="#96340A" opacity=".38"/>
+        <path d="M156 92c1.4-6.2 4.8-9.8 10-11.2" stroke="#8A5A2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M166 81c6.2-7 17-8.4 21.4-3.8-4.8 7-15.6 8.4-21.4 3.8Z" fill="#7BA05B"/>
+        <path d="M166 81c-4.8-6.4-14-7.8-18.4-3.6 4.2 6.4 14 7.8 18.4 3.6Z" fill="#5E8144"/>
+      </g>
+      <path d="M196 40c4-7 11-8.5 14-4-3.6 6-10.6 7-14 4Z" fill="#D9E7C2"/>
+    </svg>`
+  },
+  trial2:{
+    id:'trial2', name:'尝鲜装 2斤试吃', desc:'小份装 · 新人专享',
+    price:16.8, sold:'已售 3.1万件', defaultSpec:0,
+    specs:[{label:'2斤尝鲜', price:16.8}],
+    badge:'秒杀', badgeColor:'#8B7BB8',
+    thumb:`<svg viewBox="0 0 120 86" preserveAspectRatio="xMidYMid slice">
+      <rect width="120" height="86" fill="#FBEEDC"/>
+      <ellipse cx="46" cy="78" rx="26" ry="4.5" fill="#DDBE93" opacity=".45"/>
+      <g>
+        <ellipse cx="44" cy="66" rx="28" ry="21" fill="#C04C12" opacity=".42"/>
+        <ellipse cx="42" cy="56" rx="28" ry="21" fill="#E2622A"/>
+        <ellipse cx="32" cy="46" rx="11" ry="7" fill="#F39155" opacity=".8"/>
+        <ellipse cx="29" cy="43" rx="4.5" ry="2.8" fill="#FBC49A" opacity=".85"/>
+        <circle cx="36" cy="60" r="1" fill="#B8430F" opacity=".36"/>
+        <circle cx="50" cy="52" r=".9" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="42" cy="73" rx="4.6" ry="2" fill="#9C370A" opacity=".4"/>
+        <path d="M42 36c.8-3.4 2.8-5.2 5.4-5.8" stroke="#8A5A2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M47 30c3.4-3.8 9.4-4.6 11.6-1.8-2.8 3.8-8.8 4.6-11.6 1.8Z" fill="#7BA05B"/>
+      </g>
+      <g>
+        <ellipse cx="86" cy="72" rx="24" ry="18" fill="#B8430F" opacity=".4"/>
+        <ellipse cx="85" cy="63" rx="24" ry="18" fill="#DE5B1F"/>
+        <ellipse cx="76" cy="54" rx="9" ry="6" fill="#F1904F" opacity=".78"/>
+        <ellipse cx="73" cy="51" rx="4" ry="2.6" fill="#FBC49A" opacity=".82"/>
+        <circle cx="80" cy="66" r=".9" fill="#B8430F" opacity=".34"/>
+        <ellipse cx="85" cy="79" rx="4.2" ry="1.8" fill="#96340A" opacity=".38"/>
+        <path d="M85 46c.8-3.4 2.8-5.2 5.4-5.8" stroke="#8A5A2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M90 40c3.4-3.8 9.4-4.6 11.6-1.8-2.8 3.8-8.8 4.6-11.6 1.8Z" fill="#5E8144"/>
+      </g>
+    </svg>`,
+    hero:`<svg viewBox="0 0 220 190">
+      <circle cx="150" cy="150" r="64" fill="#FFF6E8" opacity=".5"/>
+      <g>
+        <ellipse cx="96" cy="168" rx="44" ry="7" fill="#DDBE93" opacity=".45"/>
+        <ellipse cx="88" cy="140" rx="46" ry="34" fill="#C04C12" opacity=".42"/>
+        <ellipse cx="86" cy="122" rx="46" ry="34" fill="#DE5B1F"/>
+        <ellipse cx="60" cy="102" rx="18" ry="12" fill="#F1904F" opacity=".76"/>
+        <ellipse cx="54" cy="96" rx="7.6" ry="4.8" fill="#FBC49A" opacity=".85"/>
+        <circle cx="74" cy="126" r="1.5" fill="#B8430F" opacity=".4"/>
+        <circle cx="102" cy="110" r="1.4" fill="#B8430F" opacity=".36"/>
+        <ellipse cx="86" cy="153" rx="8" ry="3.4" fill="#96340A" opacity=".38"/>
+        <path d="M86 82c1.2-5.8 4.4-9.2 9.2-10.6" stroke="#8A5A2E" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+        <path d="M95 71.5c5.8-6.6 15.8-7.8 19.8-3.4-4.4 6.6-14.4 7.8-19.8 3.4Z" fill="#7BA05B"/>
+      </g>
+      <g>
+        <ellipse cx="164" cy="166" rx="38" ry="7" fill="#DDBE93" opacity=".45"/>
+        <ellipse cx="159" cy="138" rx="38" ry="28" fill="#B8430F" opacity=".4"/>
+        <ellipse cx="157" cy="124" rx="38" ry="28" fill="#E2622A"/>
+        <ellipse cx="136" cy="106" rx="14" ry="9.5" fill="#F39155" opacity=".78"/>
+        <ellipse cx="131" cy="101" rx="6" ry="3.8" fill="#FBC49A" opacity=".82"/>
+        <circle cx="148" cy="128" r="1.3" fill="#B8430F" opacity=".36"/>
+        <circle cx="172" cy="116" r="1.2" fill="#B8430F" opacity=".32"/>
+        <ellipse cx="157" cy="149" rx="6.4" ry="2.8" fill="#96340A" opacity=".36"/>
+        <path d="M157 92c1-4.8 3.6-7.6 7.6-8.8" stroke="#8A5A2E" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M164.5 83.5c4.8-5.4 13-6.4 16.4-2.8-3.8 5.4-12 6.4-16.4 2.8Z" fill="#5E8144"/>
+      </g>
+      <path d="M196 44c4-7 11-8.5 14-4-3.6 6-10.6 7-14 4Z" fill="#D9E7C2"/>
+    </svg>`
+  }
+};
+/* 分类页扩充的两个商品（复用已有插画） */
+PRODUCTS.dry = Object.assign({}, PRODUCTS.trial2, {
+  id:'dry', name:'沃柑果干 250g', desc:'低温烘干 · 酸甜有嚼劲', price:22.8,
+  sold:'已售 5400件', badge:'', badgeColor:'', defaultSpec:0,
+  specs:[{label:'250g 装', price:22.8}]
+});
+PRODUCTS.box6 = Object.assign({}, PRODUCTS.gift9, {
+  id:'box6', name:'沃柑礼盒 6斤', desc:'双层果盒 · 附赠贺卡', price:69.0,
+  sold:'已售 1.1万件', badge:'热销', badgeColor:'#C94F14', defaultSpec:0,
+  specs:[{label:'6斤礼盒', price:69.0}]
+});
+
+const SPECS = [
+  {label:'2斤尝鲜', price:16.8},
+  {label:'5斤家庭装', price:39.9},
+  {label:'9斤礼盒', price:89.0}
+];
+const COUPON_NEED = 99, COUPON_CUT = 15, POINTS_CUT = 5;
+
+/* ================= 全局状态（六部手机互通） ================= */
+const cart = new Map(); // key: id|spec -> {product, specLabel, price, qty}
+let couponApplied = false;
+const phones = []; // {root, state}
+
+/* ================= 小工具 ================= */
+function fmt(n){ return n.toFixed(1).replace(/\.0$/,''); }
+function cartQty(){ let q=0; for(const it of cart.values()) q+=it.qty; return q; }
+function cartSubtotal(){ let s=0; for(const it of cart.values()) s+=it.price*it.qty; return s; }
+function cartDiscount(){
+  const sub = cartSubtotal();
+  let d = 0;
+  if(couponApplied && sub>=COUPON_NEED) d += COUPON_CUT;
+  return d;
+}
+function cartTotal(){ return Math.max(0, cartSubtotal()-cartDiscount()); }
+
+/* ================= SVG 片段 ================= */
+const sigSVG = `<svg width="14" height="9" viewBox="0 0 14 9" fill="none"><rect x="0" y="6" width="2.2" height="3" rx=".6" fill="#4A3728"/><rect x="3.4" y="4" width="2.2" height="5" rx=".6" fill="#4A3728"/><rect x="6.8" y="1.5" width="2.2" height="7.5" rx=".6" fill="#4A3728"/><rect x="10.2" y="0" width="2.2" height="9" rx=".6" fill="#4A3728"/></svg>`;
+const wifiSVG = `<svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M7 2.2a9 9 0 0 0-6 2.4l1 1.3a7.5 7.5 0 0 1 10 0l1-1.3A9 9 0 0 0 7 2.2Z" fill="#4A3728"/><circle cx="7" cy="7.8" r="1.4" fill="#4A3728"/></svg>`;
+const battSVG = `<svg width="20" height="9" viewBox="0 0 20 9" fill="none"><rect x=".5" y=".5" width="16" height="8" rx="2" stroke="#4A3728" opacity=".5"/><rect x="2" y="2" width="11" height="5" rx="1" fill="#4A3728"/><rect x="17.4" y="2.6" width="2" height="3.8" rx=".8" fill="#4A3728" opacity=".5"/></svg>`;
+
+function tabIcon(kind, active){
+  if(kind==='home') return active
+    ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 3l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" fill="#D96A15"/></svg>`
+    : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 3l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="#7A624E" stroke-width="1.7"/></svg>`;
+  if(kind==='orchard') return active
+    ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8.5 12 3l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z" fill="#D96A15"/><path d="M9 21v-6h6v6" stroke="#fff" stroke-width="1.7"/></svg>`
+    : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8.5 12 3l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z" stroke="#7A624E" stroke-width="1.7"/><path d="M9 21v-6h6v6" stroke="#7A624E" stroke-width="1.7"/></svg>`;
+  if(kind==='cart') return active
+    ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 5h2l2.2 11.2A1.6 1.6 0 0 0 8.8 17.5h8.5a1.6 1.6 0 0 0 1.6-1.3L20.4 8H6" stroke="#D96A15" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.2" cy="20.2" r="1.3" fill="#D96A15"/><circle cx="17.2" cy="20.2" r="1.3" fill="#D96A15"/></svg>`
+    : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 5h2l2.2 11.2A1.6 1.6 0 0 0 8.8 17.5h8.5a1.6 1.6 0 0 0 1.6-1.3L20.4 8H6" stroke="#7A624E" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.2" cy="20.2" r="1.3" fill="#7A624E"/><circle cx="17.2" cy="20.2" r="1.3" fill="#7A624E"/></svg>`;
+  if(kind==='mine') return active
+    ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.2" r="3.6" fill="#D96A15"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" stroke="#D96A15" stroke-width="1.7" stroke-linecap="round"/></svg>`
+    : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.2" r="3.6" stroke="#7A624E" stroke-width="1.7"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" stroke="#7A624E" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+  return '';
+}
+function tabBarHTML(activeTab, qty){
+  const tabs = [
+    ['home','首页'],['orchard','果园'],['cart','购物车'],['mine','我的']
+  ];
+  return `<div class="tabbar">` + tabs.map(([k,l])=>{
+    const is = k===activeTab;
+    return `<div class="tab ${is?'active':''}" data-action="tab:${k}">
+      ${tabIcon(k,is)}
+      ${k==='cart'&&qty>0?`<span class="tab-badge">${qty>99?'99+':qty}</span>`:''}
+      ${l}
+    </div>`;
+  }).join('') + `</div>`;
+}
+function statusBarHTML(){
+  return `<div class="statusbar"><span>09:41</span><span class="icons">${sigSVG}${wifiSVG}${battSVG}</span></div>`;
+}
+
+/* ================= 屏幕模板 ================= */
+function screenHome(state){
+  const q = state.search.trim();
+  const list = Object.values(PRODUCTS).filter(p=>!q || p.name.includes(q) || p.desc.includes(q));
+  const prodHTML = list.length
+    ? `<div class="prod-grid">` + list.map(p=>`
+      <div class="prod-card" data-action="open-product:${p.id}">
+        <div class="prod-img">${p.thumb}
+          ${p.badge?`<span class="prod-badge" style="background:${p.badgeColor}">${p.badge}</span>`:''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-desc">${p.desc}</div>
+          <div class="prod-price-row">
+            <span class="price"><span class="unit">¥</span>${fmt(p.price)}</span>
+            <span class="sold">${p.sold}</span>
+            <div class="add-btn" data-action="quick-add:${p.id}" title="快捷加购">+</div>
+          </div>
+        </div>
+      </div>`).join('') + `</div>`
+    : `<div class="empty-state">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="17" cy="17" r="10" stroke="#CBB99E" stroke-width="2"/><path d="m25 25 8 8" stroke="#CBB99E" stroke-width="2" stroke-linecap="round"/></svg>
+        没有找到「${q}」相关商品
+      </div>`;
+  return `<div class="content">
+    <div class="home-head">
+      <div class="hello">上午好，橘友 <small>今日沃柑 · 甜过初恋</small></div>
+      <div class="loc-chip pressable" data-action="toast:切换城市为「南宁」">
+        <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 0a4.6 4.6 0 0 1 4.6 4.6C9.6 7.6 5 12 5 12S.4 7.6.4 4.6A4.6 4.6 0 0 1 5 0Z" fill="#E8802A"/><circle cx="5" cy="4.6" r="1.7" fill="#fff"/></svg>
+        武鸣果园
+      </div>
+    </div>
+    <div class="search">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="5" cy="5" r="4" stroke="#B8A88F" stroke-width="1.4"/><path d="m8.2 8.2 2.6 2.6" stroke="#B8A88F" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="搜索沃柑、砂糖橘、果篮礼盒" data-field="search" value="${state.search}">
+    </div>
+    <div class="hero pressable" data-action="open-product:wogan5">
+      <div class="kicker">本季限定 · 武鸣原产</div>
+      <div class="h1">头茬沃柑<br>皮薄<span>肉嫩爆汁</span></div>
+      <div class="sub">果园现摘 · 48小时内顺丰直达</div>
+      <div class="btn-primary">立即抢鲜</div>
+      <svg class="hero-art" viewBox="0 0 150 150" fill="none">
+        <ellipse cx="80" cy="118" rx="44" ry="9" fill="#C9762F" opacity=".16"/>
+        <ellipse cx="76" cy="88" rx="45" ry="34" fill="#FFF8EC" opacity=".94"/>
+        <ellipse cx="57" cy="71" rx="17" ry="11" fill="#FFE9CB" opacity=".95"/>
+        <ellipse cx="50" cy="65" rx="7" ry="4.4" fill="#FFFFFF"/>
+        <ellipse cx="76" cy="116" rx="9" ry="4" fill="#F3D9B4" opacity=".75"/>
+        <ellipse cx="98" cy="104" rx="10" ry="5.6" fill="#F0D2AA" opacity=".55"/>
+        <path d="M76 54c1.4-6 4.8-9.6 9.8-11" stroke="#FBF0DC" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M86 43c6.4-7 17.4-8.4 21.6-3.6-5 7-15.6 8.4-21.6 3.6Z" fill="#FFF8EC"/>
+        <path d="M86 43c-5-6.4-14.4-7.8-18.8-3.6 4.4 6.4 14.4 7.8 18.8 3.6Z" fill="#FFE0B6"/>
+      </svg>
+    </div>
+    <div class="cate-row">
+      <div class="cate" data-action="toast:时令鲜果分类"><div class="ico" style="background:var(--orange-pale)"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="12" r="6" fill="#E8802A"/><path d="M10 6c2-2 5-1.6 6 0-1.2 1.6-4.8 1.6-6 0Z" fill="#7BA05B"/></svg></div>时令鲜果</div>
+      <div class="cate" data-action="toast:礼盒专区分类"><div class="ico" style="background:var(--leaf-pale)"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="3.5" y="6" width="13" height="9" rx="2" fill="#7BA05B"/><path d="M3.5 9h13M8 6v9" stroke="#fff" stroke-width="1.2"/></svg></div>礼盒专区</div>
+      <div class="cate" data-action="toast:果园直播即将开播"><div class="ico" style="background:#FDEBDC"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="#E8802A" stroke-width="2" stroke-linecap="round"/></svg></div>果园直播</div>
+      <div class="cate" data-action="toast:采摘季活动"><div class="ico" style="background:#E8E2F0"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 5h3l2-2h4l2 2h3v10H3V5Z" fill="#8B7BB8"/></svg></div>采摘季</div>
+    </div>
+    <div class="scroll-zone">
+      <div class="sec-title">今日推荐 <span class="more" data-action="toast:查看更多推荐">查看全部 ›</span></div>
+      ${prodHTML}
+    </div>
+  </div>`;
+}
+
+function screenDetail(state){
+  const p = PRODUCTS[state.detailProduct] || PRODUCTS.wogan5;
+  const specs = p.specs || SPECS;
+  const si = Math.max(0, Math.min(state.detailSpec ?? p.defaultSpec, specs.length-1));
+  const spec = specs[si];
+  const origin = (p.price*1.5);
+  return `<div class="content">
+    <div class="detail-top">
+      <div class="back-btn" data-action="back">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2 3.5 6l4 4" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="dot-row"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+      <div style="display:flex;gap:9px">
+        <div class="pressable" data-action="toast:已复制商品链接">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2.5 9.5h11l-3.2-3.2 1.4-1.4L17 10.2l-5.3 5.3-1.4-1.4 3.2-3.1h-11v-1.5Z" fill="#4A3728"/></svg>
+        </div>
+        <div class="pressable" data-action="toast:已加入心愿单 ♥">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4c-3.8 0-6.9-2.9-6.9-6.4S6.2 3.6 10 3.6s6.9 2.9 6.9 6.4-3.1 6.4-6.9 6.4Z" stroke="#4A3728" stroke-width="1.5"/><circle cx="7.7" cy="9.6" r="1" fill="#4A3728"/><circle cx="12.3" cy="9.6" r="1" fill="#4A3728"/><path d="M10 12.4c-1.6 0-3 .6-3.9 1.6" stroke="#4A3728" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="detail-gallery pressable" data-action="gallery-next">
+      <div class="art-wrap">${p.hero}</div>
+      <div class="gallery-pager"><span class="p on"></span><span class="p"></span><span class="p"></span></div>
+    </div>
+    <div class="detail-card card">
+      <div class="detail-price-row">
+        <span class="price" data-role="price"><span class="unit">¥</span>${fmt(spec.price)}</span>
+        <span class="origin">¥${fmt(origin)}</span>
+        <span class="mini-tag" style="margin-left:auto">${spec.label} · 限时${fmt(spec.price/origin*10).slice(0,3)}折</span>
+      </div>
+      <div class="detail-title">【果园直发】${p.name} · 皮薄爆汁 糖度16°+</div>
+      <div class="detail-desc">广西武鸣原产地直供，北纬23°黄金果带。当天采摘当天发货，坏果包赔。</div>
+      <div class="tag-line">
+        <span class="mini-tag">现摘现发</span><span class="mini-tag">顺丰冷链</span><span class="mini-tag">坏果包赔</span>
+      </div>
+    </div>
+    <div class="opt-card card">
+      <div class="opt-row"><span class="k">规格</span><span class="v" data-role="spec-v">${spec.label}${spec.label.includes('斤')?' · 约'+(spec.label==='2斤尝鲜'?'5-7个':spec.label.includes('5斤')?'12-15个':'20-25个'):''}</span></div>
+      <div class="specs">
+        ${specs.map((s,i)=>`<span class="spec ${i===si?'on':''}" data-action="spec:${i}">${s.label}</span>`).join('')}
+      </div>
+      <div class="opt-row"><span class="k">发货</span><span class="v">广西武鸣 · 48小时内</span></div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="detail-buybar">
+      <div class="btn-ghost pressable" style="padding:12px 16px" data-action="toast:购物车已有 ${cartQty()} 件商品">
+        <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M2.5 7h15v10.5H2.5V7Z" stroke="#D96A15" stroke-width="1.5"/><path d="M2.5 7V3.5h6.5L10 7M17.5 7V3.5H11L10 7" stroke="#D96A15" stroke-width="1.5"/></svg>
+      </div>
+      <div class="btn-primary" data-action="add-cart">加入购物车 · ¥${fmt(spec.price)}</div>
+    </div>
+  </div>`;
+}
+
+function screenOrchard(){
+  return `<div class="content">
+    <div class="orchard-hero" data-action="toast:已定位到武鸣果园基地">
+      <svg viewBox="0 0 300 198" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ogsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FDF7E6"/>
+            <stop offset=".55" stop-color="#F4F0D8"/>
+            <stop offset="1" stop-color="#E9F1D8"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="198" fill="url(#ogsky)"/>
+        <circle cx="242" cy="42" r="36" fill="#FBE4BE" opacity=".5"/>
+        <circle cx="242" cy="42" r="19" fill="#F8CE93"/>
+        <path d="M44 34c6-9 19-8 22 0 6-4 15 0 13 6H36c-2-6 3-8 8-6Z" fill="#FFFFFF" opacity=".75"/>
+        <path d="M150 26c4-6 13-5 15 0 4-3 10 0 9 4h-28c-1-4 2-5 4-4Z" fill="#FFFFFF" opacity=".5"/>
+        <path d="M-10 114 46 76 86 106 134 70 188 104 242 78 300 108 300 150 -10 150Z" fill="#D2E2B4"/>
+        <path d="M-10 132 62 104 120 130 180 100 244 126 300 108 300 170 -10 170Z" fill="#B7D091"/>
+        <path d="M-10 152c62-10 122 6 182-4 42-6 92 2 128-2v62H-10Z" fill="#9DBF78"/>
+        <path d="M-10 168c72-12 142 6 212-4 40-6 70 0 100-2v42H-10Z" fill="#88B062"/>
+        <g stroke="#78A056" stroke-width="1.2" opacity=".5" fill="none">
+          <path d="M-10 160c82-9 152 5 312-6"/>
+          <path d="M-10 178c92-10 172 6 322-8"/>
+        </g>
+        <g transform="translate(38 124)">
+          <path d="M0 42V10" stroke="#8A6B44" stroke-width="3.2" fill="none"/>
+          <ellipse cx="0" cy="-6" rx="22" ry="18" fill="#7BA05B"/>
+          <ellipse cx="-13" cy="4" rx="13" ry="11" fill="#8FB86B"/>
+          <ellipse cx="14" cy="2" rx="12" ry="10" fill="#6E9C4E"/>
+          <ellipse cx="-6" cy="2" rx="3.4" ry="2.8" fill="#DE5B1F"/>
+          <ellipse cx="9" cy="6" rx="3" ry="2.5" fill="#E2622A"/>
+        </g>
+        <g transform="translate(108 118)">
+          <path d="M0 46V12" stroke="#8A6B44" stroke-width="3.4" fill="none"/>
+          <ellipse cx="0" cy="-4" rx="24" ry="19" fill="#7BA05B"/>
+          <ellipse cx="-14" cy="6" rx="14" ry="12" fill="#8FB86B"/>
+          <ellipse cx="15" cy="4" rx="13" ry="11" fill="#6E9C4E"/>
+          <ellipse cx="-7" cy="4" rx="3.6" ry="3" fill="#DE5B1F"/>
+          <ellipse cx="10" cy="8" rx="3.2" ry="2.6" fill="#E2622A"/>
+          <ellipse cx="2" cy="-6" rx="3" ry="2.4" fill="#C94F14"/>
+        </g>
+        <g transform="translate(214 104)">
+          <path d="M4 82 C4 58 2 40 0 20" stroke="#8A6B44" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M2 46 C-9 38 -19 34 -27 32" stroke="#8A6B44" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M3 36 C13 28 22 25 30 24" stroke="#8A6B44" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="8" rx="40" ry="32" fill="#6E9C4E"/>
+          <ellipse cx="-25" cy="18" rx="24" ry="19" fill="#7BA05B"/>
+          <ellipse cx="26" cy="16" rx="23" ry="18" fill="#5E8144"/>
+          <ellipse cx="-6" cy="-8" rx="27" ry="21" fill="#86AE60"/>
+          <ellipse cx="-31" cy="24" rx="18" ry="14" fill="#8FB86B"/>
+          <ellipse cx="-14" cy="14" rx="7.6" ry="6" fill="#DE5B1F"/>
+          <ellipse cx="-17" cy="12" rx="2.4" ry="1.8" fill="#F19155" opacity=".8"/>
+          <ellipse cx="8" cy="22" rx="7" ry="5.6" fill="#E2622A"/>
+          <ellipse cx="5.5" cy="20" rx="2.2" ry="1.7" fill="#F19155" opacity=".8"/>
+          <ellipse cx="23" cy="6" rx="6.4" ry="5" fill="#DE5B1F"/>
+          <ellipse cx="-29" cy="28" rx="5.8" ry="4.6" fill="#C94F14"/>
+          <ellipse cx="3" cy="-2" rx="5.4" ry="4.2" fill="#E2622A"/>
+          <ellipse cx="-8" cy="30" rx="6" ry="4.8" fill="#DE5B1F"/>
+        </g>
+        <g transform="translate(268 138)">
+          <path d="M0 34V10" stroke="#8A6B44" stroke-width="2.8" fill="none"/>
+          <ellipse cx="0" cy="-2" rx="18" ry="15" fill="#7BA05B"/>
+          <ellipse cx="10" cy="4" rx="11" ry="9" fill="#6E9C4E"/>
+          <ellipse cx="-4" cy="4" rx="3" ry="2.5" fill="#DE5B1F"/>
+        </g>
+        <path d="M256 58c3-5 9-4 10 0 3-2 6 0 5 3h-15c-1-3 1-4 2-3Z" fill="#FFFFFF" opacity=".55"/>
+      </svg>
+      <div class="hero-shade"></div>
+      <div class="orchard-flag">📍 广西 · 武鸣基地</div>
+      <div class="live-tag"><span class="live-dot"></span>LIVE 直播中</div>
+      <div class="hero-bottom">
+        <div class="hero-title">武鸣核心产区 · 12号果园</div>
+        <div class="hero-cond">☀️ 晴 22°C<span class="sep"></span>海拔 210m<span class="sep"></span>昼夜温差 11°C</div>
+      </div>
+    </div>
+
+    <div class="sugar-card" data-action="toast:平均糖度 16°+，高于普通柑橘约 5 度">
+      <div class="glow"></div>
+      <div class="kick">SUGAR · 本季平均糖度</div>
+      <div class="sugar-main">
+        <span class="big">16</span><span class="unit">°+</span>
+        <span class="cap">高于普通柑橘<br>约 5 个糖度</span>
+      </div>
+      <div class="sugar-bar"><i></i></div>
+      <div class="sugar-scale"><span>普通柑橘 11°</span><span>武鸣沃柑 16°+</span></div>
+    </div>
+
+    <div class="badge-row">
+      <div class="cert" data-action="toast:国家地理标志产品 · 武鸣沃柑">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 7.6l5.5.5-4.2 3.6 1.3 5.4L10 14.2 5.4 17.1l1.3-5.4L2.5 8.1 8 7.6 10 2.5Z" stroke="#D96A15" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>地理标志</span>
+      </div>
+      <div class="cert" data-action="toast:绿色食品认证果园">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 17.5c-3 0-5.5-2.4-5.5-5.4C4.5 7.5 10 2.5 10 2.5s5.5 5 5.5 9.6c0 3-2.5 5.4-5.5 5.4Z" fill="#E4EDD6" stroke="#5E8144" stroke-width="1.4"/><path d="M10 14.6V8" stroke="#5E8144" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>绿色食品</span>
+      </div>
+      <div class="cert" data-action="toast:当日采摘当日发车">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M7 3.5h6l4 4V16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 16V7.5l4-4Z" fill="#FCE8CF" stroke="#D96A15" stroke-width="1.4"/><circle cx="10" cy="10" r="2.6" fill="#DE5B1F"/></svg>
+        <span>现摘直发</span>
+      </div>
+      <div class="cert" data-action="toast:坏果包赔，签收48小时内可申请">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16.5 5v5c0 3.6-2.7 6.4-6.5 7.5-3.8-1.1-6.5-3.9-6.5-7.5V5L10 2.5Z" fill="#E4EDD6" stroke="#5E8144" stroke-width="1.4"/><path d="m7 10 2 2 4-4.2" stroke="#5E8144" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>坏果包赔</span>
+      </div>
+    </div>
+
+    <div class="sec-title">溯源时间线 <span class="more" data-action="toast:可查看完整溯源报告">完整报告 ›</span></div>
+    <div class="card" style="padding:14px 15px">
+      <div class="timeline">
+        <div class="tl-item" data-action="toast:3月 · 人工疏花">
+          <div class="tl-dot done"></div>
+          <div class="tl-body"><div class="t">3月 · 疏花坐果 <span class="tl-state done">已完成</span></div><div class="d">人工疏花，确保每颗果子营养充足</div></div>
+        </div>
+        <div class="tl-item" data-action="toast:10月 · 糖度积累至 16°">
+          <div class="tl-dot done"></div>
+          <div class="tl-body"><div class="t">10月 · 糖度积累 <span class="tl-state done">已完成</span></div><div class="d">昼夜温差加持，糖度爬升至 16°+</div></div>
+        </div>
+        <div class="tl-item current" data-action="toast:12月 · 头茬采摘中，今日已采 3200 斤">
+          <div class="tl-dot"></div>
+          <div class="tl-body"><div class="t">12月 · 头茬采摘 <span class="tl-state">进行中</span></div><div class="d">清晨采摘，当日分选装箱发车</div></div>
+        </div>
+        <div class="tl-item" data-action="toast:48小时内送达舌尖">
+          <div class="tl-dot"></div>
+          <div class="tl-body"><div class="t">48h内 · 送达舌尖</div><div class="d">顺丰冷链，坏果包赔放心买</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-primary" style="margin-top:2px" data-action="toast:正在连接果园直播 🎥">进入果园直播间 ›</div>
+  </div>`;
+}
+
+function screenCart(){
+  const items = [...cart.values()];
+  const listHTML = items.length
+    ? items.map(it=>`
+      <div class="cart-item" data-key="${it.key}">
+        <div class="cart-thumb">${it.product.thumb.replace('viewBox="0 0 120 86"','viewBox="18 -6 84 84"').replace('preserveAspectRatio="xMidYMid slice"','')}</div>
+        <div class="cart-item-info">
+          <div class="n">${it.product.name}</div>
+          <div class="s">${it.specLabel} · 糖度16°+</div>
+          <div class="cart-item-price price"><span class="unit">¥</span>${fmt(it.price*it.qty)}</div>
+        </div>
+        <div class="stepper">
+          <span class="btn" data-action="qty-dec:${it.key}">−</span>
+          <span>${it.qty}</span>
+          <span class="btn" style="border-color:var(--orange);color:var(--orange-deep)" data-action="qty-inc:${it.key}">+</span>
+        </div>
+      </div>`).join('')
+    : `<div class="empty-state">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M4 9h4l4 20a3 3 0 0 0 3 2.4h16a3 3 0 0 0 3-2.4L38 15H12" stroke="#CBB99E" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="37" r="2.4" fill="#CBB99E"/><circle cx="31" cy="37" r="2.4" fill="#CBB99E"/></svg>
+        购物车还是空的<br><span style="font-size:12px">去首页挑几颗甜柑吧 🍊</span>
+        <div class="btn-primary" style="margin-top:4px" data-action="tab:home">去逛逛</div>
+      </div>`;
+  const sub = cartSubtotal(), disc = cartDiscount();
+  return `<div class="content">
+    <div class="cart-head">
+      <div class="t">购物车 <span style="font-size:12px;color:var(--brown-soft)">(${cartQty()}件)</span></div>
+      <div class="clear" data-action="clear-cart">清空</div>
+    </div>
+    <div class="scroll-zone" data-role="cart-list" style="gap:10px">${listHTML}</div>
+    ${items.length?`
+    <div class="coupon-row pressable" data-action="coupon">
+      <div class="l">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M2.5 6.5h15V17H2.5V6.5Z" fill="#F7C08A" stroke="#D96A15" stroke-width="1.2"/><path d="M2.5 6.5V3h15v3.5" stroke="#D96A15" stroke-width="1.2"/><path d="M2.5 8.5h15" stroke="#D96A15" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+        ${couponApplied?`已用券 -¥${COUPON_CUT}（满${COUPON_NEED}减${COUPON_CUT}）`:`领券 · 满${COUPON_NEED}减${COUPON_CUT}`}
+      </div>
+      <span class="arrow">›</span>
+    </div>
+    <div class="cart-summary">
+      <div class="sum-row"><span>商品金额</span><span>¥${fmt(sub)}</span></div>
+      <div class="sum-row"><span>优惠券</span><span style="color:var(--red)">${disc?`-¥${fmt(disc)}`:'未使用'}</span></div>
+      <div class="sum-row"><span>冷链运费</span><span>免运费</span></div>
+      <div class="sum-row total"><span>合计</span><span class="price"><span class="unit">¥</span>${fmt(cartTotal())}</span></div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="checkout-bar">
+      <div class="total">合计 <span class="price"><span class="unit">¥</span>${fmt(cartTotal())}</span></div>
+      <div class="btn-primary" data-action="checkout">去结算 ›</div>
+    </div>`:''}
+  </div>`;
+}
+
+function screenMine(){
+  return `<div class="content">
+    <div class="me-head" data-action="toast:会员中心">
+      <div class="welcome">WOGAN MEMBER · 鲜果会员</div>
+      <div class="name">爱吃橘的橙子</div>
+      <div class="tags">
+        <span class="mini-tag" style="background:#fff;color:#D96A15">黄金会员</span>
+        <span class="mini-tag" style="background:#fff;color:#5E8144">果园体验官</span>
+      </div>
+      <div class="me-avatar">
+        <svg width="32" height="32" viewBox="0 0 40 40">
+          <circle cx="20" cy="16" r="8" fill="#F7C08A"/>
+          <path d="M20 24c-7 0-12 4-12 9h24c0-5-5-9-12-9Z" fill="#F7C08A"/>
+          <circle cx="20" cy="15" r="8" fill="none" stroke="#E8802A" stroke-width="1.4"/>
+          <path d="M13 20c2 2.4 4.4 3.6 7 3.6s5-1.2 7-3.6" stroke="#E8802A" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="order-card card">
+      <div class="head">我的订单 <span class="all" data-action="toast:查看全部订单">全部订单 ›</span></div>
+      <div class="order-ico-row">
+        <div class="order-ico" data-action="toast:暂无待付款订单"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h2l1.8 9.6a1.5 1.5 0 0 0 1.5 1.2h7a1.5 1.5 0 0 0 1.5-1.2L18.5 8H6.5" stroke="#E8802A" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="18.5" r="1.2" fill="#E8802A"/><circle cx="16" cy="18.5" r="1.2" fill="#E8802A"/></svg>待付款</div>
+        <div class="order-ico" data-action="toast:1笔订单已发货 🚚"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="14" height="13" rx="2" stroke="#7BA05B" stroke-width="1.6"/><path d="M17.5 9.5 20 11v5a2 2 0 0 1-2 2H17.5M8 5V3.5h5V5" stroke="#7BA05B" stroke-width="1.6" stroke-linecap="round"/></svg>待发货</div>
+        <div class="order-ico" data-action="toast:2笔订单运输中"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 7.5 12 4l9 3.5-9 3.5L3 7.5Z" stroke="#8B7BB8" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 12.5 12 16l9-3.5M3 17.5 12 21l9-3.5" stroke="#8B7BB8" stroke-width="1.6" stroke-linejoin="round" opacity=".6"/></svg>待收货</div>
+        <div class="order-ico" data-action="toast:售后中心"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#E8802A" stroke-width="1.6"/><path d="m8.8 12.4 2.2 2.2 4.2-4.6" stroke="#E8802A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>售后</div>
+      </div>
+    </div>
+    <div class="sec-title">果园服务</div>
+    <div class="me-list">
+      <div class="me-cell" data-action="toast:果园会员卡 · 全场95折">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5.5-4.2 3.6 1.4 5.4L10 14.3 5.3 17.5l1.4-5.4L2.5 8.5 8 8l2-5.5Z" stroke="#E8802A" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        果园会员卡 <span class="arrow">›</span>
+      </div>
+      <div class="me-cell" data-action="toast:3张优惠券可用">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2.5 6h15v11h-15V6Z" stroke="#7BA05B" stroke-width="1.4"/><path d="M2.5 6V3.5h15V6M6.5 6V3.5h7V6" stroke="#7BA05B" stroke-width="1.4"/></svg>
+        我的优惠券 <span class="badge">3张可用</span>
+      </div>
+      <div class="me-cell" data-action="toast:可预约周末采摘">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#8B7BB8" stroke-width="1.4"/><path d="M10 6.5v3.5l2.6 1.6" stroke="#8B7BB8" stroke-width="1.4" stroke-linecap="round"/></svg>
+        采摘预约 <span class="arrow">›</span>
+      </div>
+      <div class="me-cell" data-action="toast:地址簿">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#E8802A" stroke-width="1.4"/><path d="M3.5 17c.8-3.4 3.2-5.2 6.5-5.2s5.7 1.8 6.5 5.2" stroke="#E8802A" stroke-width="1.4" stroke-linecap="round"/></svg>
+        收货地址 <span class="arrow">›</span>
+      </div>
+      <div class="me-cell" data-action="toast:客服橘小妹为您服务">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#B8A88F" stroke-width="1.4"/><path d="M10 12.5v.01M10 7.5a2.5 2.5 0 0 1 2.4 3c-.2 1-1.2 1.6-2.4 2" stroke="#B8A88F" stroke-width="1.4" stroke-linecap="round"/></svg>
+        帮助与客服 <span class="arrow">›</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function screenCheckout(state){
+  const items = [...cart.values()];
+  if(!items.length){
+    return `<div class="content">
+      <div class="cart-head"><div class="t">确认订单</div></div>
+      <div class="empty-state">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M4 9h4l4 20a3 3 0 0 0 3 2.4h16a3 3 0 0 0 3-2.4L38 15H12" stroke="#CBB99E" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="37" r="2.4" fill="#CBB99E"/><circle cx="31" cy="37" r="2.4" fill="#CBB99E"/></svg>
+        还没有可结算的商品<br><span style="font-size:12px">先去加购几颗沃柑吧</span>
+        <div class="btn-primary" style="margin-top:4px" data-action="tab:home">去逛逛</div>
+      </div>
+    </div>`;
+  }
+  const sub = cartSubtotal(), disc = cartDiscount(), pay = Math.max(0, sub-disc-POINTS_CUT);
+  const payMethod = state.payMethod || 'wx';
+  const payName = payMethod==='wx' ? '微信支付' : payMethod==='ali' ? '支付宝' : '货到付款';
+  const itemRows = items.map(it=>`
+    <div style="display:flex;gap:10px;align-items:center;${items.indexOf(it)>0?'margin-top:10px;padding-top:10px;border-top:1px dashed var(--paper-deep)':''}">
+      <div class="cart-thumb" style="width:60px;height:60px">${it.product.thumb.replace('viewBox="0 0 120 86"','viewBox="18 -6 84 84"').replace('preserveAspectRatio="xMidYMid slice"','')}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700">${it.product.name}</div>
+        <div style="font-size:11px;color:var(--brown-soft);margin-top:3px">${it.specLabel} × ${it.qty}</div>
+      </div>
+      <div class="price" style="font-size:15px">¥${fmt(it.price*it.qty)}</div>
+    </div>`).join('');
+  const payOpts = [['wx','微信支付'],['ali','支付宝'],['cod','货到付款']];
+  return `<div class="content">
+    <div class="cart-head"><div class="t">确认订单</div></div>
+    <div class="scroll-zone" style="gap:10px">
+    <div class="card pressable" style="padding:12px 14px" data-action="toast:地址簿 · 2个收货地址">
+      <div class="opt-row" style="margin-bottom:7px">
+        <span class="k" style="font-size:12px">收货信息</span>
+        <span style="font-size:12px;color:var(--orange-deep);font-weight:700">编辑 ›</span>
+      </div>
+      <div style="font-size:14px;font-weight:700">陈女士 · 138****6688</div>
+      <div style="font-size:12px;color:var(--brown-soft);margin-top:4px;line-height:1.55">广西壮族自治区 南宁市 青秀区 果园大道88号 橘园小区 6栋 602</div>
+    </div>
+    <div class="card" style="padding:11px 14px">${itemRows}</div>
+    <div class="card" style="padding:11px 14px">
+      <div class="opt-row" style="margin-bottom:8px"><span class="k">支付方式</span></div>
+      <div class="pay-row">
+        ${payOpts.map(([id,label])=>`<div class="pay-opt ${id} ${payMethod===id?'on':''}" data-action="pay:${id}"><span class="pay-dot"></span>${label}</div>`).join('')}
+      </div>
+    </div>
+    <div class="cart-summary">
+      <div class="sum-row"><span>商品金额</span><span>¥${fmt(sub)}</span></div>
+      <div class="sum-row"><span>优惠券</span><span style="color:var(--red)">${disc?`-¥${fmt(disc)}`:'未使用'}</span></div>
+      <div class="sum-row"><span>橙子积分</span><span style="color:var(--orange-deep)">抵 ¥${POINTS_CUT}</span></div>
+      <div class="sum-row"><span>冷链运费</span><span>免运费</span></div>
+      <div class="sum-row total"><span>应付合计</span><span class="price"><span class="unit">¥</span>${fmt(pay)}</span></div>
+    </div>
+    </div>
+    <div class="btn-primary" style="padding:13px 0" data-action="submit-order">提交订单 · ${payName}</div>
+  </div>`;
+}
+
+/* ================= 启动 / 引导 / 登录 / 分类 ================= */
+function woganMark(size, color1, color2){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" fill="none">
+    <ellipse cx="22" cy="28" rx="15.5" ry="12" fill="${color1}"/>
+    <ellipse cx="15" cy="22.5" rx="6" ry="3.8" fill="${color2}" opacity=".85"/>
+    <path d="M22 16.5c.7-3 2.5-4.8 5-5.5" stroke="${color1}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M26.6 10.4c3.4-3.8 9-4.4 11.2-1.8-2.6 3.8-8.2 4.4-11.2 1.8Z" fill="${color1}"/>
+    <path d="M26.6 10.4c-2.8-3.4-8-4-10.2-1.8 2.2 3.4 8 4 10.2 1.8Z" fill="${color2}"/>
+  </svg>`;
+}
+
+function screenSplash(){
+  return `<div class="splash" data-action="splash:enter">
+    <div class="rays"></div>
+    <div class="ring" style="width:280px;height:280px;top:42px;left:50%;transform:translateX(-50%)"></div>
+    <div class="ring" style="width:360px;height:360px;top:2px;left:50%;transform:translateX(-50%)"></div>
+    <div class="skip">跳过</div>
+    <div class="logo">${woganMark(54,'#fff','#FBE3C4')}</div>
+    <h1>沃柑优选</h1>
+    <div class="slogan">WOGAN FRESH · 果园现摘</div>
+    <div class="tip">轻触屏幕，开启尝鲜 ›</div>
+    <div class="foot">v1.0.0 · 甜自武鸣 每颗都好</div>
+  </div>`;
+}
+
+/* ---------- 引导页三张插画 ---------- */
+const OB_ART = [
+  /* ① 果园采摘 */
+  `<svg viewBox="0 0 314 328" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="obsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDF7E8"/><stop offset=".6" stop-color="#F5EFD9"/><stop offset="1" stop-color="#E9F0D6"/>
+    </linearGradient></defs>
+    <rect width="314" height="328" fill="url(#obsky)"/>
+    <circle cx="238" cy="62" r="44" fill="#FBE4BE" opacity=".55"/>
+    <circle cx="238" cy="62" r="23" fill="#F8CE93"/>
+    <path d="M-10 196 54 156 108 192 168 150 232 188 314 162 314 246 -10 246Z" fill="#D5E4B8"/>
+    <path d="M-10 218 70 190 138 218 206 188 274 216 314 200 314 278 -10 278Z" fill="#B9D294"/>
+    <path d="M-10 244c76-14 150 8 226-4 34-5 66 0 98-2v90H-10Z" fill="#9DBF78"/>
+    <g transform="translate(88 196)">
+      <path d="M6 112 C6 84 3 58 0 36" stroke="#8A6B44" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M3 66 C-14 54 -32 48 -46 45" stroke="#8A6B44" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="4" cy="14" rx="64" ry="50" fill="#6E9C4E"/>
+      <ellipse cx="-42" cy="30" rx="37" ry="29" fill="#7BA05B"/>
+      <ellipse cx="48" cy="28" rx="35" ry="27" fill="#5E8144"/>
+      <ellipse cx="-8" cy="-8" rx="41" ry="31" fill="#86AE60"/>
+      <ellipse cx="-24" cy="24" rx="12.5" ry="9.8" fill="#DE5B1F"/>
+      <ellipse cx="-28" cy="20" rx="4" ry="3" fill="#F19155" opacity=".8"/>
+      <ellipse cx="14" cy="36" rx="11.6" ry="9.2" fill="#E2622A"/>
+      <ellipse cx="10.5" cy="32" rx="3.8" ry="2.8" fill="#F19155" opacity=".8"/>
+      <ellipse cx="38" cy="8" rx="10.6" ry="8.4" fill="#DE5B1F"/>
+      <ellipse cx="-48" cy="44" rx="9.6" ry="7.6" fill="#C94F14"/>
+      <ellipse cx="4" cy="-6" rx="8.8" ry="6.8" fill="#E2622A"/>
+      <ellipse cx="-8" cy="50" rx="9.6" ry="7.8" fill="#DE5B1F"/>
+    </g>
+    <g transform="translate(252 232)">
+      <path d="M0 68V20" stroke="#8A6B44" stroke-width="4.4" fill="none"/>
+      <ellipse cx="0" cy="2" rx="33" ry="26" fill="#7BA05B"/>
+      <ellipse cx="20" cy="12" rx="21" ry="17" fill="#6E9C4E"/>
+      <ellipse cx="-8" cy="14" rx="7.6" ry="6" fill="#DE5B1F"/>
+      <ellipse cx="12" cy="0" rx="6.8" ry="5.4" fill="#E2622A"/>
+    </g>
+    <path d="M40 88c8-12 25-11 29 0 8-5 20 0 17 8H31c-3-8 4-11 9-8Z" fill="#fff" opacity=".72"/>
+    <path d="M60 328c0-13 8-21 8-21s8 8 8 21H60Z" fill="#88B062"/>
+  </svg>`,
+
+  /* ② 糖度特写 */
+  `<svg viewBox="0 14 314 328" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="sugarbg" cx="45%" cy="32%" r="78%">
+        <stop offset="0" stop-color="#FFF9EE"/><stop offset=".5" stop-color="#FCEBD3"/><stop offset="1" stop-color="#F7D3A8"/>
+      </radialGradient>
+    </defs>
+    <rect y="0" width="314" height="400" fill="url(#sugarbg)"/>
+    <circle cx="150" cy="168" r="120" fill="#F9CE94" opacity=".3"/>
+    <circle cx="150" cy="168" r="86" fill="#F7BE78" opacity=".26"/>
+    <g>
+      <ellipse cx="138" cy="236" rx="96" ry="62" fill="#C04C12" opacity=".22"/>
+      <ellipse cx="132" cy="206" rx="92" ry="70" fill="#DE5B1F"/>
+      <ellipse cx="96" cy="172" rx="37" ry="26" fill="#F1904F" opacity=".78"/>
+      <ellipse cx="84" cy="162" rx="15" ry="9.5" fill="#FBC49A" opacity=".92"/>
+      <ellipse cx="180" cy="240" rx="26" ry="13" fill="#A93D0B" opacity=".22"/>
+      <circle cx="112" cy="206" r="2.4" fill="#B8430F" opacity=".4"/>
+      <circle cx="146" cy="180" r="2.2" fill="#B8430F" opacity=".36"/>
+      <circle cx="128" cy="238" r="2" fill="#B8430F" opacity=".34"/>
+      <circle cx="170" cy="200" r="2" fill="#B8430F" opacity=".32"/>
+      <circle cx="94" cy="220" r="1.8" fill="#B8430F" opacity=".3"/>
+      <path d="M132 136c2.4-11 8-18 17.6-21.6" stroke="#8A5A2E" stroke-width="6.6" fill="none" stroke-linecap="round"/>
+      <path d="M150 114c11-12.6 30-15 38-6.4-8.4 12.6-28.4 15-38 6.4Z" fill="#7BA05B"/>
+      <path d="M150 114c-8.6-11-25-13.4-32.6-5.6 7 11 25 13.4 32.6 5.6Z" fill="#5E8144"/>
+    </g>
+    <g transform="translate(246 84) rotate(-12)">
+      <circle r="48" fill="#E8642C"/>
+      <circle r="42.5" fill="#F8D2A8"/>
+      <circle r="37.5" fill="#F59B58"/>
+      <g stroke="#DF7028" stroke-width="2.4" stroke-linecap="round">
+        <path d="M0 -34.5V-4"/><path d="M0 -34.5V-4" transform="rotate(45)"/>
+        <path d="M0 -34.5V-4" transform="rotate(90)"/><path d="M0 -34.5V-4" transform="rotate(135)"/>
+        <path d="M0 -34.5V-4" transform="rotate(180)"/><path d="M0 -34.5V-4" transform="rotate(225)"/>
+        <path d="M0 -34.5V-4" transform="rotate(270)"/><path d="M0 -34.5V-4" transform="rotate(315)"/>
+      </g>
+      <circle r="5" fill="#FBE3C8"/>
+    </g>
+    <circle cx="214" cy="176" r="5.5" fill="#F7A55C" opacity=".75"/>
+    <circle cx="232" cy="196" r="3.6" fill="#F7A55C" opacity=".6"/>
+    <circle cx="200" cy="150" r="3" fill="#FBC49A" opacity=".8"/>
+    <g transform="translate(80 96)">
+      <rect x="-42" y="-26" width="84" height="52" rx="26" fill="#fff" opacity=".95"/>
+      <text x="0" y="8" text-anchor="middle" font-size="25" font-weight="900" fill="#D24E17" font-family="PingFang SC,sans-serif">16°+</text>
+      <text x="0" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#C99A76" letter-spacing="2" font-family="PingFang SC,sans-serif">SUGAR</text>
+    </g>
+  </svg>`,
+
+  /* ③ 冷链保障 */
+  `<svg viewBox="0 22 314 328" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="coldbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0F6E6"/><stop offset=".55" stop-color="#E2EFD2"/><stop offset="1" stop-color="#D2E4BC"/>
+    </linearGradient></defs>
+    <rect y="0" width="314" height="400" fill="url(#coldbg)"/>
+    <circle cx="66" cy="66" r="38" fill="#FFFFFF" opacity=".55"/>
+    <circle cx="262" cy="238" r="54" fill="#FFFFFF" opacity=".35"/>
+    <g stroke="#FFFFFF" stroke-width="2" opacity=".8" stroke-linecap="round">
+      <path d="M250 44v14M243 51h14M250 51l-5-5M250 51l5-5"/>
+      <path d="M92 120v10M87 125h10"/>
+      <path d="M212 116v8M208 120h8"/>
+    </g>
+    <g transform="translate(30 168)">
+      <ellipse cx="126" cy="132" rx="126" ry="10" fill="#A9C48C" opacity=".42"/>
+      <rect x="44" y="8" width="196" height="90" rx="11" fill="#FFFFFF"/>
+      <rect x="45" y="9" width="194" height="88" rx="10" fill="none" stroke="#DCE8CC" stroke-width="2"/>
+      <rect x="52" y="16" width="180" height="68" rx="7" fill="#F2E5CC" stroke="#E3D3B4" stroke-width="1.6"/>
+      <path d="M52 23a7 7 0 0 1 7-7h166a7 7 0 0 1 7 7v3H52v-3Z" fill="#E5D2B2" opacity=".5"/>
+      <path d="M56 88h176" stroke="#EFE4CE" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(86 54) rotate(-9)">
+        <rect x="-27" y="-14" width="54" height="28" rx="9" fill="#CFE3F0"/>
+        <rect x="-27" y="-14" width="54" height="10" rx="5" fill="#B9D5E8"/>
+        <path d="M-15 -2h30" stroke="#8FB6CE" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g>
+        <ellipse cx="146" cy="64" rx="28" ry="22" fill="#DE5B1F"/>
+        <ellipse cx="136" cy="54" rx="11" ry="7.6" fill="#F1904F" opacity=".8"/>
+        <ellipse cx="146" cy="76" rx="7" ry="3" fill="#9C370A" opacity=".28"/>
+        <path d="M146 44c.8-4.2 3.2-6.8 6.8-7.8" stroke="#8A5A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M152 38c4.6-4.8 12.4-5.6 15.4-2.4-3.4 4.8-11 5.6-15.4 2.4Z" fill="#7BA05B"/>
+      </g>
+      <g>
+        <ellipse cx="196" cy="70" rx="21" ry="16.5" fill="#E2622A"/>
+        <ellipse cx="188" cy="62" rx="8" ry="5.6" fill="#F39155" opacity=".78"/>
+        <path d="M196 56c.6-3.2 2.4-5.2 5.2-6" stroke="#8A5A2E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M2 26h30l12 12v60H2Z" fill="#F0A05C"/>
+      <path d="M8 32h20l8 8H8Z" fill="#CFE3F0"/>
+      <g transform="translate(21 76)">
+        <circle r="11" fill="#FFFFFF"/>
+        <g stroke="#7BA05B" stroke-width="2.2" stroke-linecap="round">
+          <path d="M0 -6.4V6.4M-5.5 -3.2 5.5 3.2M5.5 -3.2-5.5 3.2"/>
+        </g>
+      </g>
+      <rect x="0" y="80" width="6" height="8" rx="3" fill="#FFD9A0"/>
+      <circle cx="36" cy="98" r="16" fill="#5E7A48"/>
+      <circle cx="36" cy="98" r="6" fill="#EAF2DC"/>
+      <circle cx="198" cy="98" r="16" fill="#5E7A48"/>
+      <circle cx="198" cy="98" r="6" fill="#EAF2DC"/>
+    </g>
+    <g transform="translate(236 66)">
+      <path d="M0 -36 L32 -24 L32 0 C32 20 16 34 0 42 C-16 34 -32 20 -32 0 L-32 -24 Z" fill="#7BA05B"/>
+      <path d="M0 -27 L24 -18 L24 0 C24 15 12 26 0 32 C-12 26 -24 15 -24 0 L-24 -18 Z" fill="#8FB86B"/>
+      <path d="M-12 1 L-4 10 L13 -7" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <path d="M-10 300c60-8 130 6 200-2 40-4 80 2 124-2v34H-10Z" fill="#BCD59C" opacity=".7"/>
+  </svg>`
+];
+
+const OB_PAGES = [
+  {h:'从枝头<br><em>48 小时</em>到你手里',
+   p:'武鸣果园清晨采摘、当日发车，顺丰冷链锁住 16°+ 的甜。坏果包赔，每一颗都敢溯源。',
+   btn:'下一步'},
+  {h:'皮薄爆汁<br><em>糖度 16°+</em>',
+   p:'北回归线附近的充足日照与昼夜温差，让沃柑把糖分一点点囤进果肉，一咬就在嘴里化开。',
+   btn:'下一步'},
+  {h:'坏果包赔<br><em>敢承诺</em>才敢卖',
+   p:'签收 48 小时内发现坏果，拍照即赔；只发当季现摘果，不做长时间库存储备。',
+   btn:'立即尝鲜'}
+];
+
+function screenOnboard(state){
+  const i = Math.max(0, Math.min(2, state.obStep || 0));
+  const d = OB_PAGES[i];
+  return `<div class="onboard">
+    <div class="art">${OB_ART[i]}</div>
+    <div class="copy">
+      <h2>${d.h}</h2>
+      <p>${d.p}</p>
+      <div class="dots">${[0,1,2].map(k=>`<i class="${k===i?'on':''}" data-action="ob:${k}"></i>`).join('')}</div>
+      <div class="btn-primary" style="margin-top:18px;padding:14px 0" data-action="onboard:next">${d.btn}</div>
+      <div style="text-align:center;font-size:10.5px;color:#B3A48C;margin-top:12px;letter-spacing:1px">左右拖动画面可切换</div>
+    </div>
+  </div>`;
+}
+
+function screenLogin(){
+  return `<div class="login">
+    <div class="head-art">
+      <svg viewBox="0 0 314 166" preserveAspectRatio="xMidYMid slice">
+        <rect width="314" height="166" fill="#FBEEDC"/>
+        <circle cx="238" cy="40" r="30" fill="#F9DFB8" opacity=".7"/>
+        <ellipse cx="70" cy="128" rx="46" ry="9" fill="#DDBE93" opacity=".4"/>
+        <g transform="translate(52 56)">
+          <ellipse cx="26" cy="52" rx="38" ry="29" fill="#C04C12" opacity=".34"/>
+          <ellipse cx="24" cy="42" rx="38" ry="29" fill="#DE5B1F"/>
+          <ellipse cx="6" cy="28" rx="15" ry="10" fill="#F19155" opacity=".8"/>
+          <ellipse cx="2" cy="23" rx="5.6" ry="3.6" fill="#FBC49A" opacity=".9"/>
+          <ellipse cx="24" cy="68" rx="7" ry="3" fill="#96340A" opacity=".33"/>
+          <path d="M24 14c1-5 3.6-8 7.6-9" stroke="#8A5A2E" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <path d="M32 5c5-5.6 13-6.6 16.4-2.8-3.8 5.6-12 6.6-16.4 2.8Z" fill="#7BA05B"/>
+          <path d="M32 5c-4.2-5-11.6-6-15-2.6 3.4 5 11.6 6 15 2.6Z" fill="#5E8144"/>
+        </g>
+        <g transform="translate(196 74) rotate(-8)">
+          <circle r="34" fill="#E8642C"/>
+          <circle r="30" fill="#F8D2A8"/>
+          <circle r="26.6" fill="#F59B58"/>
+          <g stroke="#E0722C" stroke-width="1.8" stroke-linecap="round">
+            <path d="M0 -24.4V-3"/><path d="M0 -24.4V-3" transform="rotate(45)"/>
+            <path d="M0 -24.4V-3" transform="rotate(90)"/><path d="M0 -24.4V-3" transform="rotate(135)"/>
+            <path d="M0 -24.4V-3" transform="rotate(180)"/><path d="M0 -24.4V-3" transform="rotate(225)"/>
+            <path d="M0 -24.4V-3" transform="rotate(270)"/><path d="M0 -24.4V-3" transform="rotate(315)"/>
+          </g>
+          <circle r="3.6" fill="#FBE3C8"/>
+        </g>
+        <path d="M136 132c5-9 15-10.5 19-4.6-4.6 7.4-14.6 8.4-19 4.6Z" fill="#D9E7C2"/>
+        <path d="M166 36c4-7 11-8.4 14-4-3.6 6-10.6 7-14 4Z" fill="#E3EDD2"/>
+      </svg>
+    </div>
+    <div class="brandline">
+      <div class="mark">${woganMark(28,'#fff','#FBE3C4')}</div>
+      <div>
+        <h2>沃柑优选</h2>
+        <div class="sub">把新鲜的武鸣沃柑带回家</div>
+      </div>
+    </div>
+    <div class="label">手机号登录</div>
+    <div class="field">📱 <span style="color:var(--brown);font-weight:700">+86</span> <b style="margin-left:2px">138 8888 6688</b></div>
+    <div style="flex:1"></div>
+    <div class="btn-primary wx" data-action="login:wechat" style="padding:14px 0">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M7.6 3C4 3 1 5.6 1 8.7c0 1.8 1 3.4 2.6 4.4l-.6 2 2.3-1.2c.7.2 1.5.3 2.3.3h.7a4.4 4.4 0 0 1-.2-1.3c0-2.9 2.9-5.2 6.5-5.2h.6C14.6 5.2 11.4 3 7.6 3Z" fill="#fff"/><path d="M19 12.4c0-2.5-2.4-4.5-5.4-4.5s-5.4 2-5.4 4.5 2.4 4.5 5.4 4.5c.6 0 1.2-.1 1.8-.2l1.9 1-.5-1.7c1.3-.9 2.2-2.2 2.2-3.6Z" fill="#fff" opacity=".92"/></svg>
+      微信一键登录
+    </div>
+    <div class="btn-ghost" style="justify-content:center;margin-top:10px;padding:12px 0" data-action="login:phone">
+      手机号验证码登录
+    </div>
+    <div class="agree"><span class="cb">✓</span><span>已阅读并同意 <b>《用户协议》</b> 与 <b>《隐私政策》</b></span></div>
+    <div class="other">其他方式</div>
+  </div>`;
+}
+
+function screenCategory(state){
+  const cat = state.cat || '全部';
+  const all = Object.values(PRODUCTS);
+  const list = all.filter(p=>{
+    if(cat==='全部') return true;
+    if(cat==='鲜果') return /沃柑|尝鲜/.test(p.name);
+    if(cat==='果汁') return /果汁/.test(p.name);
+    if(cat==='礼盒') return /礼盒/.test(p.name);
+    if(cat==='果干') return /果干/.test(p.name);
+    return true;
+  });
+  const cards = list.map(p=>`
+    <div class="cat-card" data-action="open-product:${p.id}">
+      <div class="pic">${p.thumb}</div>
+      <div class="txt">
+        <div class="nm">${p.name}</div>
+        <div class="pr">
+          <span class="price"><span class="unit">¥</span>${fmt(p.price)}</span>
+          <span class="go">+</span>
+        </div>
+      </div>
+    </div>`).join('');
+  return `<div class="content">
+    <div class="cart-head"><div class="t">全部分类</div><div class="clear" data-action="toast:按销量/糖度/价格排序">筛选 ⌄</div></div>
+    <div class="search">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="5" cy="5" r="4" stroke="#B8A88F" stroke-width="1.4"/><path d="m8.2 8.2 2.6 2.6" stroke="#B8A88F" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="搜索沃柑、礼盒、果干" data-field="search" value="${state.search}">
+    </div>
+    <div class="cat-tabs">
+      ${['全部','鲜果','礼盒','果汁','果干'].map(c=>`<div class="cat-tab ${c===cat?'on':''}" data-action="cat:${c}">${c}</div>`).join('')}
+    </div>
+    <div class="scroll-zone">
+      ${list.length? `<div class="cat-grid">${cards}</div>` : `<div class="empty-state">暂无该分类商品</div>`}
+    </div>
+  </div>`;
+}
+
+/* ================= 渲染 ================= */
+function renderPhone(p){
+  const s = p.state;
+  const screenEl = p.root.querySelector('.screen');
+  if(s.view==='splash'){
+    screenEl.innerHTML = `<div class="notch"></div>` + screenSplash() + `<div class="toast" data-role="toast"></div>`;
+    return;
+  }
+  let body='', tab='home';
+  if(s.view==='detail'){ body = screenDetail(s); tab='home'; }
+  else if(s.view==='checkout'){ body = screenCheckout(s); tab='cart'; }
+  else if(s.view==='orchard'){ body = screenOrchard(); tab='orchard'; }
+  else if(s.view==='cart'){ body = screenCart(); tab='cart'; }
+  else if(s.view==='mine'){ body = screenMine(); tab='mine'; }
+  else if(s.view==='category'){ body = screenCategory(s); tab='home'; }
+  else if(s.view==='onboard'){ body = screenOnboard(s); }
+  else if(s.view==='login'){ body = screenLogin(); }
+  else { body = screenHome(s); tab='home'; }
+  const isFlow = (s.view==='onboard' || s.view==='login');
+  screenEl.innerHTML =
+    `<div class="notch"></div>` + statusBarHTML() +
+    `<div class="screen-body">${body}</div>` +
+    (isFlow ? '' : tabBarHTML(tab, cartQty())) +
+    `<div class="toast" data-role="toast"></div>`;
+}
+function renderAll(){ phones.forEach(renderPhone); }
+
+function showToast(p, msg){
+  const t = p.root.querySelector('[data-role="toast"]');
+  if(!t) return;
+  t.innerHTML = `<span class="tick">✓</span>${msg}`;
+  t.classList.add('show');
+  clearTimeout(p._toastTimer);
+  p._toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ================= 动作 ================= */
+function addToCart(p, productId, specIdx){
+  const prod = PRODUCTS[productId];
+  const specs = prod.specs || SPECS;
+  const si = Math.max(0, Math.min(specIdx, specs.length-1));
+  const spec = specs[si];
+  const key = productId + '|' + si;
+  if(cart.has(key)) cart.get(key).qty++;
+  else cart.set(key, {key, product:prod, specLabel:spec.label, price:spec.price, qty:1});
+  showToast(p, `已加购「${prod.name} · ${spec.label}」`);
+  renderAll();
+}
+function setQty(key, delta){
+  const it = cart.get(key);
+  if(!it) return;
+  it.qty += delta;
+  if(it.qty<=0) cart.delete(key);
+  renderAll();
+}
+
+function handleAction(p, ev){
+  const el = ev.target.closest('[data-action]');
+  if(!el) return;
+  const act = el.dataset.action;
+  const s = p.state;
+
+  if(act.startsWith('toast:')){
+    showToast(p, act.slice(6));
+    return;
+  }
+  if(act.startsWith('tab:')){
+    s.view = act.slice(4);
+    renderPhone(p); return;
+  }
+  if(act==='splash:enter'){
+    s.view='onboard'; renderPhone(p); return;
+  }
+  if(act==='onboard:next'){
+    const step = s.obStep || 0;
+    if(step < 2){ s.obStep = step + 1; renderPhone(p); }
+    else { s.view='login'; renderPhone(p); }
+    return;
+  }
+  if(act.startsWith('ob:')){
+    s.obStep = +act.slice(3);
+    renderPhone(p); return;
+  }
+  if(act==='login:wechat'){
+    s.view='home'; renderPhone(p);
+    showToast(p,'微信登录成功，欢迎回来 🍊'); return;
+  }
+  if(act==='login:phone'){
+    showToast(p,'验证码已发送至 138****6688'); return;
+  }
+  if(act.startsWith('cat:')){
+    s.cat = act.slice(4);
+    renderPhone(p); return;
+  }
+  if(act.startsWith('open-product:')){
+    const pid = act.slice(13);
+    s.view='detail'; s.detailProduct=pid;
+    s.detailSpec = PRODUCTS[pid].defaultSpec;
+    renderPhone(p); return;
+  }
+  if(act.startsWith('quick-add:')){
+    const pid = act.slice(11);
+    addToCart(p, pid, PRODUCTS[pid].defaultSpec);
+    return;
+  }
+  if(act==='back'){
+    s.view='home'; renderPhone(p); return;
+  }
+  if(act.startsWith('spec:')){
+    s.detailSpec = +act.slice(5);
+    renderPhone(p);
+    const pr = p.root.querySelector('[data-role="price"]');
+    if(pr){ pr.classList.remove('bump'); void pr.offsetWidth; pr.classList.add('bump'); }
+    return;
+  }
+  if(act==='add-cart'){
+    addToCart(p, s.detailProduct, s.detailSpec);
+    return;
+  }  if(act.startsWith('qty-inc:')){ setQty(act.slice(8), 1); return; }
+  if(act.startsWith('qty-dec:')){ setQty(act.slice(8), -1); return; }
+  if(act==='clear-cart'){
+    cart.clear(); couponApplied=false;
+    showToast(p, '购物车已清空');
+    renderAll(); return;
+  }
+  if(act==='coupon'){
+    if(couponApplied){ couponApplied=false; showToast(p,'已取消优惠券'); }
+    else if(cartSubtotal()>=COUPON_NEED){ couponApplied=true; showToast(p,`优惠券已使用，立减 ¥${COUPON_CUT}`); }
+    else showToast(p,`满 ${COUPON_NEED} 元可用（还差 ¥${fmt(COUPON_NEED-cartSubtotal())}）`);
+    renderAll(); return;
+  }
+  if(act==='checkout'){
+    if(!cart.size){ showToast(p,'购物车还是空的'); return; }
+    s.view='checkout'; renderPhone(p); return;
+  }
+  if(act.startsWith('pay:')){
+    s.payMethod = act.slice(4);
+    renderPhone(p);
+    showToast(p, '已切换为' + (s.payMethod==='wx'?'微信支付':s.payMethod==='ali'?'支付宝':'货到付款'));
+    return;
+  }
+  if(act==='submit-order'){
+    if(!cart.size) return;
+    const sub=cartSubtotal(), disc=cartDiscount();
+    const pay = Math.max(0, sub-disc-POINTS_CUT);
+    const payName = s.payMethod==='ali' ? '支付宝' : s.payMethod==='cod' ? '货到付款' : '微信支付';
+    const no = 'WOGAN' + new Date().toISOString().slice(0,10).replace(/-/g,'').slice(2) + Math.floor(1000+Math.random()*9000);
+    document.getElementById('orderNo').textContent = '订单号 ' + no;
+    document.getElementById('payAmount').textContent = `实付 ¥${fmt(pay)} · ${payName} · ${cartQty()} 件商品`;
+    cart.clear(); couponApplied=false;
+    renderAll();
+    document.getElementById('modalMask').classList.add('show');
+    return;
+  }
+  if(act==='gallery-next'){
+    const g = p.root.querySelector('.detail-gallery .art-wrap');
+    if(g){
+      const d = el.dataset.g ? +el.dataset.g : 0;
+      el.dataset.g = (d+1)%3;
+      g.style.transform = `translateX(${-(d+1)%3*30}px) rotate(${(d+1)%3*2-2}deg)`;
+      const ps = p.root.querySelectorAll('.gallery-pager .p');
+      ps.forEach((x,i)=>x.classList.toggle('on', i===(d+1)%3));
+      showToast(p, `第 ${(d+1)%3+1} 张 · 果园实拍`);
+    }
+    return;
+  }
+}
+
+/* ================= 初始化 ================= */
+const grid = document.getElementById('phoneGrid');
+const defs = [
+  ['启动页','splash','启动 · 轻触屏幕进入'],
+  ['引导页','onboard','引导 · 48小时直达'],
+  ['登录页','login','登录 · 微信一键登录'],
+  ['首页','home','首页 · 搜索/加购可玩'],
+  ['分类页','category','分类 · tab 可切换筛选'],
+  ['商品详情','detail:wogan5','详情 · 切规格改价格'],
+  ['果园溯源','orchard','溯源 · 点时间线有反馈'],
+  ['购物车','cart','购物车 · 数据实时同步'],
+  ['我的','mine','我的 · 会员与订单'],
+  ['结算','checkout','结算 · 提交订单有弹窗']
+];
+defs.forEach(([label,view,cap])=>{
+  const wrap = document.createElement('div');
+  wrap.className='phone-wrap';
+  wrap.innerHTML = `
+    <div class="phone-label">${label}</div>
+    <div class="phone"><div class="screen"></div></div>
+    <div class="phone-cap">${cap}</div>`;
+  grid.appendChild(wrap);
+  const st = {view:'home', search:'', cat:'全部', obStep:0, detailProduct:'wogan5', detailSpec:1, payMethod:'wx'};
+  if(view.startsWith('detail:')){ st.view='detail'; st.detailProduct=view.slice(7); }
+  else st.view = view;
+  const p = {root:wrap, state:st};
+  phones.push(p);
+  renderPhone(p);
+  const phoneEl = wrap.querySelector('.phone');
+  phoneEl.addEventListener('click', ev=>handleAction(p,ev));
+  /* 引导页左右拖动切换 */
+  let dragX = null;
+  phoneEl.addEventListener('pointerdown', ev=>{ if(p.state.view==='onboard') dragX = ev.clientX; });
+  phoneEl.addEventListener('pointerup', ev=>{
+    if(dragX===null) return;
+    const dx = ev.clientX - dragX; dragX = null;
+    if(Math.abs(dx) > 42 && p.state.view==='onboard'){
+      const cur = p.state.obStep || 0;
+      const next = Math.max(0, Math.min(2, cur + (dx < 0 ? 1 : -1)));
+      if(next !== cur){ p.state.obStep = next; renderPhone(p); }
+    }
+  });
+  phoneEl.addEventListener('pointercancel', ()=>{ dragX = null; });
+  wrap.querySelector('.phone').addEventListener('input', ev=>{
+    const f = ev.target.dataset.field;
+    if(f==='search'){
+      p.state.search = ev.target.value;
+      renderPhone(p);
+      const el = p.root.querySelector('[data-field="search"]');
+      if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+  });
+});
+// 预置购物车（让购物车与结算页初始有内容，可自行增减）
+addToCart(phones[0], 'wogan5', 1);
+addToCart(phones[0], 'wogan5', 1);
+addToCart(phones[0], 'juice', 0);
+renderAll();
+
+/* ===== 截图/展示模式（供导出 PNG 使用）===== */
+(function(){
+  try{
+    const q = new URLSearchParams(location.search);
+    if(q.has('shot')){
+      const i = Math.max(0, parseInt(q.get('shot'),10) || 0);
+      document.body.classList.add('shot-mode');
+      document.querySelectorAll('.phone-wrap').forEach((w,k)=>{
+        if(k===i) w.classList.add('shot'); else w.style.display='none';
+      });
+      document.querySelectorAll('.board-head,.hint-bar,.board-foot').forEach(e=>{ e.style.display='none'; });
+    }
+    if(q.has('board')){
+      document.body.classList.add('board-mode');
+      document.querySelectorAll('.hint-bar,.board-foot').forEach(e=>{ e.style.display='none'; });
+      document.querySelectorAll('.phone-cap').forEach(e=>{ e.style.display='none'; });
+    }
+  }catch(e){}
+})();
+
+/* 订单弹窗 */
+const mask = document.getElementById('modalMask');
+document.getElementById('btnGoShop').addEventListener('click', ()=>{
+  mask.classList.remove('show');
+  phones.forEach(p=>{ p.state.view='home'; renderPhone(p); });
+});
+document.getElementById('btnViewOrder').addEventListener('click', ()=>{
+  mask.classList.remove('show');
+  phones.forEach(p=>{ p.state.view='mine'; renderPhone(p); });
+});
+mask.addEventListener('click', e=>{ if(e.target===mask) mask.classList.remove('show'); });
+</script>
+</body>
+</html>
