@@ -505,6 +505,67 @@
   body.board-mode .phone-grid{gap:34px 30px;}
   body.board-mode *, body.board-mode *::before, body.board-mode *::after{animation:none!important;}
   body.board-mode .screen-body{opacity:1!important;transform:none!important;}
+  /* ================= 吉祥物 · 购买导游 ================= */
+  .guide{position:absolute; right:8px; bottom:150px; z-index:26;
+         display:flex; align-items:flex-end; gap:5px; cursor:pointer;
+         -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 6px 10px rgba(46,42,38,.18));}
+  .guide .g-bubble{
+    max-width:98px; background:rgba(255,255,255,.97); border:2.4px solid #2E2A26; border-radius:14px 14px 4px 14px;
+    padding:7px 9px; font-size:10px; line-height:1.55; color:#2E2A26; font-weight:700;
+    box-shadow:3px 3px 0 rgba(46,42,38,.12); position:relative; white-space:normal;
+  }
+  .guide .g-bubble::after{
+    content:""; position:absolute; right:-7px; bottom:5px; width:9px; height:9px;
+    background:#fff; border-right:2.4px solid #2E2A26; border-bottom:2.4px solid #2E2A26;
+    transform:rotate(-45deg); border-radius:0 0 3px 0;
+  }
+  .guide .g-mascot{flex:none; animation:mascot-float 2.9s ease-in-out infinite;}
+  .guide.g-home{bottom:496px;} .guide.g-category{bottom:470px;}
+  .guide.g-detail{bottom:432px;} .guide.g-cart{bottom:168px;}
+  .guide.g-checkout{bottom:238px;} .guide.g-orchard{bottom:196px;}
+  .guide.g-mine{bottom:208px;} .guide.g-login{bottom:250px;} .guide.g-onboard{bottom:300px;}
+  @keyframes mascot-float{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-4px) rotate(2deg);}}
+  .guide .g-top{position:absolute; right:-4px; top:-11px; background:#FFD166; color:#2E2A26;
+    border:2px solid #2E2A26; border-radius:99px; font-size:7.5px; font-weight:900;
+    padding:0 5px; line-height:12px; letter-spacing:.5px; box-shadow:1.5px 1.5px 0 rgba(46,42,38,.2);}
+  .guide .g-tip{
+    position:absolute; left:0; bottom:-13px; font-size:8px; color:#A08B78; letter-spacing:.5px;
+    background:rgba(255,255,255,.8); border-radius:99px; padding:1px 6px; border:1px solid #EADCC7;
+  }
+  /* ---------- 无手机壳导出（平面图） ---------- */
+  body.noframe{background:#FFFFFF !important;padding:0 !important;}
+  body.noframe .board{width:314px !important;padding:0 !important;margin:0 !important;background:#fff !important;box-shadow:none !important;border-radius:0 !important;}
+  body.noframe .phone{width:314px !important;padding:0 !important;background:#fff !important;border-radius:0 !important;box-shadow:none !important;}
+  body.noframe .phone::before, body.noframe .phone::after{display:none !important;}
+  body.noframe .screen{border-radius:0 !important;box-shadow:none !important;}
+  body.noframe .notch{display:none !important;}
+  body.noframe .phone-grid{display:block !important;}
+  body.noframe .phone-wrap{display:none !important;}
+  body.noframe .phone-wrap.shot{display:block !important;}
+  body.noframe .phone-label, body.noframe .phone-cap{display:none !important;}
+  /* ---------- 沃柑大王榜 ---------- */
+  .rank-head{display:flex; align-items:baseline; gap:8px; margin:14px 0 8px;}
+  .rank-title{font-size:14px; font-weight:900; color:#2E2A26; letter-spacing:.4px;}
+  .rank-title i{font-style:normal;}
+  .rank-sub{font-size:9.5px; color:#A08B78;}
+  .rank-list{display:flex; flex-direction:column; gap:7px;}
+  .rank-row{display:flex; align-items:center; gap:9px; background:#fff; border-radius:14px;
+            padding:8px 11px 8px 8px; border:1.6px solid #F1E5D3;
+            box-shadow:0 3px 8px -6px rgba(74,55,40,.4);}
+  .rank-leaf{position:relative; width:36px; height:27px; flex:none;
+             display:flex; align-items:center; justify-content:center;}
+  .rank-leaf::before{content:""; position:absolute; inset:0; background:var(--c);
+                     border-radius:0 62% 0 62%; transform:rotate(-10deg);
+                     box-shadow:0 2px 5px -2px rgba(0,0,0,.25);}
+  .rank-leaf span{position:relative; z-index:1; font-size:11.5px; font-weight:900; color:#fff;
+                  text-shadow:0 1px 1px rgba(0,0,0,.18);}
+  .rank-mid{flex:1; min-width:0;}
+  .rank-name{font-size:11.5px; font-weight:800; color:#2E2A26; line-height:1.3;
+             white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rank-sold{font-size:9px; color:#A08B78; margin-top:2px;}
+  .rank-price{font-size:13px; font-weight:900; color:#F0621F; flex:none;}
+  .rank-price .unit{font-size:9px;}
+  .rank-row.crown{background:linear-gradient(100deg,#FFF7E6,#FFFFFF);}
 </style>
 </head>
 <body>
@@ -944,7 +1005,32 @@ function screenHome(state){
       <div class="cate" data-action="toast:采摘季活动"><div class="ico" style="background:#E8E2F0"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 5h3l2-2h4l2 2h3v10H3V5Z" fill="#8B7BB8"/></svg></div>采摘季</div>
     </div>
     <div class="scroll-zone">
-      <div class="sec-title">今日推荐 <span class="more" data-action="toast:查看更多推荐">查看全部 ›</span></div>
+      <div class="rank-head">
+        <span class="rank-title"><i>👑</i> 沃柑大王榜</span>
+        <span class="rank-sub">按销量排 · 叶子越绿越畅销</span>
+      </div>
+      <div class="rank-list">
+        <div class="rank-row crown" data-action="open-product:wogan5">
+          <span class="rank-leaf" style="--c:#2E7D32"><span>1</span></span>
+          <div class="rank-mid"><div class="rank-name">武鸣沃柑 5 斤装</div><div class="rank-sold">已售 2.3 万件 · 大王亲荐</div></div>
+          <span class="rank-price"><span class="unit">¥</span>39.9</span>
+        </div>
+        <div class="rank-row" data-action="open-product:gift9">
+          <span class="rank-leaf" style="--c:#4CAF50"><span>2</span></span>
+          <div class="rank-mid"><div class="rank-name">蜂蜜沃柑 9 斤礼盒</div><div class="rank-sold">已售 1.6 万件</div></div>
+          <span class="rank-price"><span class="unit">¥</span>89</span>
+        </div>
+        <div class="rank-row" data-action="open-product:juice">
+          <span class="rank-leaf" style="--c:#7BC96F"><span>3</span></span>
+          <div class="rank-mid"><div class="rank-name">沃柑鲜榨果汁 6 瓶</div><div class="rank-sold">已售 9821 件</div></div>
+          <span class="rank-price"><span class="unit">¥</span>59.9</span>
+        </div>
+        <div class="rank-row" data-action="open-product:wogan5">
+          <span class="rank-leaf" style="--c:#A8D86B"><span>4</span></span>
+          <div class="rank-mid"><div class="rank-name">尝鲜装 2 斤试吃</div><div class="rank-sold">已售 5630 件</div></div>
+          <span class="rank-price"><span class="unit">¥</span>16.8</span>
+        </div>
+      </div>      <div class="sec-title">今日推荐 <span class="more" data-action="toast:查看更多推荐">查看全部 ›</span></div>
       ${prodHTML}
     </div>
   </div>`;
@@ -1585,6 +1671,49 @@ function screenCategory(state){
   </div>`;
 }
 
+/* ============ 吉祥物「橘宝」· 购买导游 ============ */
+function mascotSVG(size){
+  return `<svg class="g-mascot" width="${size}" height="${Math.round(size*1.16)}" viewBox="0 0 100 120" fill="none">
+    <g transform="rotate(-14 34 35)">
+      <path d="M20 41l3-10 6.5 5.5L35 27l5.5 9.5L47 31l3 10z" fill="#FFD166" stroke="#2E2A26" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="35" cy="24" r="2.6" fill="#FF6B9D" stroke="#2E2A26" stroke-width="2"/>
+    </g>
+    <path d="M78 26v36" stroke="#2E2A26" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M78 28l19 7.5-19 7.5V28Z" fill="#FFD166" stroke="#2E2A26" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="73" rx="38" ry="34" fill="#FFA45C" stroke="#2E2A26" stroke-width="4.2"/>
+    <ellipse cx="33" cy="58" rx="10" ry="6.5" fill="#FFCEA0"/>
+    <path d="M48 40c5-10 19-13 25-7-5 9-18 12-25 7Z" fill="#7BC96F" stroke="#2E2A26" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M47 41v-9" stroke="#2E2A26" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="36" cy="69" r="5" fill="#2E2A26"/><circle cx="60" cy="69" r="5" fill="#2E2A26"/>
+    <circle cx="37.5" cy="67.4" r="1.6" fill="#fff"/><circle cx="61.5" cy="67.4" r="1.6" fill="#fff"/>
+    <ellipse cx="26" cy="79" rx="6.5" ry="4" fill="#FF6B9D" opacity=".5"/>
+    <ellipse cx="70" cy="79" rx="6.5" ry="4" fill="#FF6B9D" opacity=".5"/>
+    <path d="M42 81q6 8 12 0" stroke="#2E2A26" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <path d="M10 71q-8-4-11 0" stroke="#2E2A26" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M36 105q-2 8 3 9M60 105q2 8-3 9" stroke="#2E2A26" stroke-width="3.4" stroke-linecap="round"/>
+  </svg>`;
+}
+const GUIDE_LINES = {
+  home:    ['本大王最甜，不服来尝！','随便挑，都是本王的兵','Top1 就是我 👑'],
+  category:['本王的家族，随便选','礼盒装，本王亲封的','乖，选我准没错'],
+  detail:  ['这才是本王的真身！','5 斤装，本王钦点','买它，本王担保'],
+  orchard: ['本王就生在这片果园','16 度，问就是甜','本王从小晒大太阳'],
+  cart:    ['满 99 减 15，快凑单！','再来一份，本王准了','去结算，本王等你'],
+  checkout:['付款吧，本王马上发货','48 小时，说到做到','地址别填错哦'],
+  mine:    ['本王记得你！','回头客，有赏','有事找本王'],
+  login:   ['登录，本王带你逛','一键就好，快点','新人有赏哦'],
+  onboard: ['跟本王走，48 小时到家','拖一拖，看下一页']
+};
+function guideHTML(s){
+  const lines = GUIDE_LINES[s.view];
+  if(!lines) return '';
+  const i = (s.guideIdx || 0) % lines.length;
+  const big = (s.view === 'detail' || s.view === 'checkout' || s.view === 'cart');
+  return `<div class="guide g-${s.view}" data-action="guide-next">
+    <div class="g-bubble"><span class="g-top">TOP1</span>${lines[i]}<span class="g-tip">点本王说话</span></div>
+    ${mascotSVG(big ? 56 : 50)}
+  </div>`;
+}
 /* ================= 渲染 ================= */
 function renderPhone(p){
   const s = p.state;
@@ -1608,6 +1737,7 @@ function renderPhone(p){
     `<div class="notch"></div>` + statusBarHTML() +
     `<div class="screen-body">${body}</div>` +
     (isFlow ? '' : tabBarHTML(tab, cartQty())) +
+    guideHTML(s) +
     `<div class="toast" data-role="toast"></div>`;
 }
 function renderAll(){ phones.forEach(renderPhone); }
@@ -1654,6 +1784,12 @@ function handleAction(p, ev){
   if(act.startsWith('tab:')){
     s.view = act.slice(4);
     renderPhone(p); return;
+  }
+  if(act==='guide-next'){
+    s.guideIdx = (s.guideIdx || 0) + 1;
+    renderPhone(p);
+    showToast(p, '沃柑大王：再点本王还说～');
+    return;
   }
   if(act==='splash:enter'){
     s.view='onboard'; renderPhone(p); return;
@@ -1775,7 +1911,7 @@ defs.forEach(([label,view,cap])=>{
     <div class="phone"><div class="screen"></div></div>
     <div class="phone-cap">${cap}</div>`;
   grid.appendChild(wrap);
-  const st = {view:'home', search:'', cat:'全部', obStep:0, detailProduct:'wogan5', detailSpec:1, payMethod:'wx'};
+  const st = {view:'home', search:'', cat:'全部', obStep:0, guideIdx:0, detailProduct:'wogan5', detailSpec:1, payMethod:'wx'};
   if(view.startsWith('detail:')){ st.view='detail'; st.detailProduct=view.slice(7); }
   else st.view = view;
   const p = {root:wrap, state:st};
@@ -1816,6 +1952,7 @@ renderAll();
 (function(){
   try{
     const q = new URLSearchParams(location.search);
+    if(q.has('noframe')){ document.body.classList.add('noframe'); }
     if(q.has('shot')){
       const i = Math.max(0, parseInt(q.get('shot'),10) || 0);
       document.body.classList.add('shot-mode');
