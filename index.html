@@ -520,8 +520,8 @@
     transform:rotate(-45deg); border-radius:0 0 3px 0;
   }
   .guide .g-mascot{flex:none; animation:mascot-float 2.9s ease-in-out infinite;}
-  .guide.g-home{bottom:496px;} .guide.g-category{bottom:470px;}
-  .guide.g-detail{bottom:432px;} .guide.g-cart{bottom:168px;}
+  .guide.g-home{bottom:524px;} .guide.g-category{bottom:498px;}
+  .guide.g-detail{bottom:352px;} .guide.g-cart{bottom:168px;}
   .guide.g-checkout{bottom:238px;} .guide.g-orchard{bottom:196px;}
   .guide.g-mine{bottom:208px;} .guide.g-login{bottom:250px;} .guide.g-onboard{bottom:300px;}
   @keyframes mascot-float{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-4px) rotate(2deg);}}
@@ -566,6 +566,11 @@
   .rank-price{font-size:13px; font-weight:900; color:#F0621F; flex:none;}
   .rank-price .unit{font-size:9px;}
   .rank-row.crown{background:linear-gradient(100deg,#FFF7E6,#FFFFFF);}
+  /* 展示图：只留吉祥物，不显示气泡 */
+  body.hidebubble .g-bubble, body.hidebubble .g-tip{display:none !important;}
+  body.hidebubble .guide{bottom:76px !important; right:9px !important; filter:none !important;}
+  body.hidebubble .guide .g-mascot{width:44px !important; height:51px !important;
+    filter:drop-shadow(0 3px 5px rgba(46,42,38,.18));}
 </style>
 </head>
 <body>
@@ -1953,6 +1958,7 @@ renderAll();
   try{
     const q = new URLSearchParams(location.search);
     if(q.has('noframe')){ document.body.classList.add('noframe'); }
+    if(q.has('hidebubble')){ document.body.classList.add('hidebubble'); }
     if(q.has('shot')){
       const i = Math.max(0, parseInt(q.get('shot'),10) || 0);
       document.body.classList.add('shot-mode');
